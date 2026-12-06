@@ -1,0 +1,935 @@
+{
+ "last_node_id": 102,
+ "last_link_id": 18,
+ "nodes": [
+  {
+   "id": 100,
+   "type": "MarkdownNote",
+   "pos": [
+    -40,
+    -700
+   ],
+   "size": [
+    980,
+    560
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📖 使用说明（先看我）",
+   "properties": {},
+   "widgets_values": [
+    "## Z-Image Turbo · 本地出图工作流（质量版 · 约 2K）\n\n**三步出图**\n1. 在「✍ 正向提示词」写中文或英文描述（该模型中文理解很好）。\n2. 在「🎚 画幅」改宽高，常用值见右侧分辨率便签。\n3. 点 Run / Ctrl+Enter。首张要加载 6.2GB 模型（约 40–70 秒），之后每张 20–60 秒。\n\n**参数（官方推荐，别乱改）**\n- 采样器 res_multistep + 调度器 simple；步数 8；CFG 1.0；shift 3.0；denoise 1.0\n- Turbo 不支持负向提示词（CFG=1 时数学上不生效），这里用 ConditioningZeroOut 清零，不用填\n- 换构图靠改提示词/机位，换种子几乎只改小细节\n- 不要写 8K / masterpiece 这类空洞质量词，容易变糊\n\n**放大链（可旁路）**\n- 潜空间 ×1.5（bislerp）→ 二次采样 6 步 / denoise 0.35 → RealESRGAN ×4 → 缩 0.5（净 2×）\n- 1024 出图 → 3072 像素；想更锐把 denoise 提到 0.45，超过 0.6 会换脸改构图\n- 要快：用同目录 Z-Image Turbo 快速版（已旁路 9/10/12/13/14）\n\n**显存提示**\n- 12GB 显存 + 其它软件占用 ~7.5GB，实测峰值 ~11.8GB，能跑但没余量，出图前建议关掉吃显存的程序\n- 卡顿就把 ImageScaleBy 的 0.5 改 0.375，或把 hires 的 1.5 改 1.25\n"
+   ],
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 101,
+   "type": "MarkdownNote",
+   "pos": [
+    1050,
+    60
+   ],
+   "size": [
+    470,
+    330
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📐 推荐分辨率（16 的倍数）",
+   "properties": {},
+   "widgets_values": [
+    "### 官方分辨率预设（1024 档 / 1280 档）\n\n| 画幅 | 1024 档 | 1280 档 |\n|---|---|---|\n| 1:1 | 1024×1024 | 1280×1280 |\n| 3:2 | 1248×832 | 1536×1024 |\n| 2:3 | 832×1248 | 1024×1536 |\n| 4:3 | 1152×864 | 1472×1104 |\n| 3:4 | 864×1152 | 1104×1472 |\n| 16:9 | 1280×720 | 1536×864 |\n| 9:16 | 720×1280 | 864×1536 |\n| 21:9 | 1344×576 | 1680×720 |\n| 9:21 | 576×1344 | 720×1680 |\n\n12GB 建议停在 1024 档。成品边长 = 出图边长 × 3（hires 1.5 × 净 2×）。\n"
+   ],
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    240
+   ],
+   "size": [
+    380,
+    100
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "z_image_turbo_int8_convrot.safetensors",
+    "default"
+   ],
+   "title": "① 主模型 Z-Image Turbo"
+  },
+  {
+   "id": 2,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    480,
+    240
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      2,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    3
+   ],
+   "title": "① 采样偏移 shift"
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    520
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "qwen_3_4b_fp8_mixed.safetensors",
+    "lumina2",
+    "default"
+   ],
+   "title": "① 文本编码器 Qwen3-4B"
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    800
+   ],
+   "size": [
+    380,
+    70
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ae.safetensors"
+   ],
+   "title": "① VAE"
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    480,
+    480
+   ],
+   "size": [
+    560,
+    320
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "一位穿着亚麻衬衫的年轻中国女孩站在江南水乡的石桥上，黄昏暖光，薄雾，河面倒影，胶片质感，85mm 人像，浅景深，超高细节"
+   ],
+   "title": "② 正向提示词"
+  },
+  {
+   "id": 6,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1100,
+    500
+   ],
+   "size": [
+    330,
+    60
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      8,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [],
+   "title": "② 负向（cfg=1 时留空即可）"
+  },
+  {
+   "id": 7,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    1100,
+    220
+   ],
+   "size": [
+    340,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ],
+   "title": "③ 基础画布"
+  },
+  {
+   "id": 8,
+   "type": "KSampler",
+   "pos": [
+    1100,
+    620
+   ],
+   "size": [
+    340,
+    300
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    1
+   ],
+   "title": "③ 基础采样（8 步）"
+  },
+  {
+   "id": 9,
+   "type": "LatentUpscaleBy",
+   "pos": [
+    1520,
+    220
+   ],
+   "size": [
+    340,
+    100
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LatentUpscaleBy",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "bislerp",
+    1.5
+   ],
+   "title": "④ 潜空间放大 ×1.5"
+  },
+  {
+   "id": 10,
+   "type": "KSampler",
+   "pos": [
+    1520,
+    400
+   ],
+   "size": [
+    340,
+    300
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    8,
+    1,
+    "res_multistep",
+    "simple",
+    0.35
+   ],
+   "title": "④ 细节重绘（denoise 0.5）"
+  },
+  {
+   "id": 11,
+   "type": "VAEDecode",
+   "pos": [
+    1940,
+    100
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 13
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [],
+   "title": "⑤ 解码"
+  },
+  {
+   "id": 12,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    1940,
+    260
+   ],
+   "size": [
+    380,
+    70
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UpscaleModelLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "RealESRGAN_x4.pth"
+   ],
+   "title": "⑤ 超分模型（可旁路）"
+  },
+  {
+   "id": 13,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    1940,
+    400
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 16
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageUpscaleWithModel",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [],
+   "title": "⑤ 4× 超分"
+  },
+  {
+   "id": 14,
+   "type": "ImageScaleBy",
+   "pos": [
+    1940,
+    540
+   ],
+   "size": [
+    340,
+    100
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleBy",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.5
+   ],
+   "title": "⑤ 缩放 0.5（4×→2×）"
+  },
+  {
+   "id": 15,
+   "type": "SaveImage",
+   "pos": [
+    2360,
+    160
+   ],
+   "size": [
+    520,
+    560
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ZImage/zimg_%date:yyyyMMdd%"
+   ],
+   "title": "⑥ 保存"
+  },
+  {
+   "id": 102,
+   "type": "MarkdownNote",
+   "pos": [
+    -40,
+    -1360
+   ],
+   "size": [
+    980,
+    640
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📖 使用说明（先看我）",
+   "properties": {},
+   "widgets_values": [
+    "## 提示词模板（复制到「✍ 正向提示词」节点即可，12 条）\n\n顺序：主体 → 动作/状态 → 场景 → 光线色彩 → 镜头与质感；只写正向、不用否定句；画面文字加双引号。\n\n### 1. 古风少女\n一位梳双环髻、插银步摇的古装少女，低垂眼睫，指尖轻轻捏着一支白玉簪，坐在朱漆廊柱旁，身后半透纱帘垂落，几片落叶停在青砖上。午后暖金色侧逆光穿过雕花窗棂，在脸颊与衣襟上留下斑驳光斑，黛青阴影柔和。85mm 特写，浅景深，丝绸暗纹与发丝根根分明。\n\n### 2. 都市通勤\n一位穿米色风衣的短发女性，单手插兜站在写字楼玻璃幕墙前，微微侧头看向街对面，肩挎一只黑色皮质托特包。傍晚蓝调时刻，霓虹的冷蓝与便利店暖橙反光交叠在她脸侧。50mm 半身镜头，雨后地面湿润发亮，背景虚化，皮肤质感自然。\n\n### 3. 雾中湖山\n一座伸向湖心的木栈桥，尽头系着一条空木船，水面浮着薄雾，远处杉树林被晨雾切成层层剪影。日出前十分钟，天空由灰紫过渡到淡橘，雾气透出微弱暖光。24mm 广角，低机位贴近水面，长曝光把水纹拉成柔滑的绸面。\n\n### 4. 霓虹雨巷\n一条狭窄后巷，两侧堆着锈迹管道与电箱，地面水洼倒映头顶密集的霓虹灯牌，一个穿透明雨衣的送货员骑着电动车穿过水雾。深夜，青蓝与品红光源从两侧夹射，空气里飘着细雨丝。35mm 低角度，轻微广角畸变，金属与塑料表面高光锐利。\n\n### 5. 香水静物\n一瓶方形磨砂玻璃香水，斜靠在浅灰色石台上，旁边散落两片干燥尤加利叶与一小摊清水，水珠挂在瓶壁。顶部大面积柔光箱照明，右侧白色反光板补光，背景为暖灰渐变。100mm 微距，小光圈全清晰，玻璃边缘留出干净的高光轮廓线。\n\n### 6. 夏日少女插画\n一位扎高马尾的少女，抱着纸袋小跑在河堤石阶上，白色短袖被风吹起一角，运动鞋踩过一块积水。背景是夏日午后的小镇河岸，电线杆、便利店与大片积雨云。青蓝天空配暖黄阳光，赛璐璐上色，清晰描边，轻微镜头光晕。\n\n### 7. 橘猫特写\n一只橘色虎斑猫蹲在旧木窗台上，前爪并拢，耳朵朝前竖起，瞳孔缩成细线，胡须末端挂着一点晨露。背景是虚化的绿色院子与一盆薄荷。清晨斜射暖光从左侧打亮半边毛皮，背光处呈柔和灰蓝。135mm 长焦，浅景深，毛发根根分明。\n\n### 8. 拉面特写\n一碗刚出锅的豚骨拉面，叉烧边缘微焦，溏心蛋切开露出橙黄蛋心，葱花与海苔立在汤面，热气正往上冒，木托盘上搁着一双竹筷。侧后方一盏暖色小灯打亮汤面油脂反光，暗部保留层次。50mm 微距，四十五度俯拍，蒸汽与汤面分明。\n\n### 9. 沙漠巨构\n一座半埋在沙丘中的环形金属巨构，表面布满散热格栅与发光接缝，几个穿白色防护服的人站在它脚下的斜坡上，身影很小。黄昏，沙尘弥漫，天空从暗橙渐变到深紫，巨构投下长影。24mm 广角仰拍，低饱和色调，沙粒在逆光中漂浮。\n\n### 10. 水墨远山\n几座层叠的远山，山腰缠着留白云雾，一叶小舟停在江心，舟上戴斗笠的渔人正收网，岸边两株松树斜出。宣纸底色偏暖，墨色由浓到淡分五层，仅在山尖点一抹淡赭。长卷式横向构图，大面积留白，笔触带飞白与晕染痕迹。\n\n### 11. 混凝土客厅\n一间挑高的混凝土客厅，落地窗挂着半透白纱帘，一张低矮米色布艺沙发靠墙摆放，旁边是龟背竹与细杆落地灯，地面为打磨过的浅色水磨石。阴天午后，柔和天光从左侧大窗漫进来，室内明暗过渡平缓。24mm 广角竖构图，材质纹理真实。\n\n### 12. 老式店招\n一块手绘木质招牌挂在青砖墙上，招牌上写着 \"山野咖啡\"，下面一行小字 \"SINCE 1998\"，招牌边缘有剥落的米白漆，旁边挂一串铜铃与一盆垂吊绿萝。傍晚暖光从侧上方照来，砖缝与木纹清晰。35mm 平视，招牌占画面三分之一，轻胶片颗粒。\n\n### 换构图技巧\n- 换机位代替换种子：把“85mm 特写”改成“24mm 低机位仰拍全身”，同一段文字就能弹出完全不同的构图。\n- 改光源方向与时刻：把“午后侧逆光”换成“清晨顶光”或“深夜单侧霓虹”，明暗关系和氛围比换种子差异更大。\n- 加前景遮挡物：在主体前插入“半透纱帘、玻璃水痕、树枝剪影”，画面立刻多一层景深与边框感。\n- 改画幅与重心：把“竖构图居中”改成“横构图三分法、主体压在右下角”，空间留白随之重排。\n- 换材质与风格锚点：把“写实摄影”替换成“赛璐璐动画”“水彩纸纹”“黑白胶片”，风格跃迁比随机种子明显得多。"
+   ],
+   "color": "#222",
+   "bgcolor": "#000"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   2,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   3,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   5,
+   0,
+   8,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   5,
+   0,
+   10,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   5,
+   0,
+   6,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   6,
+   0,
+   8,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   6,
+   0,
+   10,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   7,
+   0,
+   8,
+   3,
+   "LATENT"
+  ],
+  [
+   11,
+   8,
+   0,
+   9,
+   0,
+   "LATENT"
+  ],
+  [
+   12,
+   9,
+   0,
+   10,
+   3,
+   "LATENT"
+  ],
+  [
+   13,
+   10,
+   0,
+   11,
+   0,
+   "LATENT"
+  ],
+  [
+   14,
+   4,
+   0,
+   11,
+   1,
+   "VAE"
+  ],
+  [
+   15,
+   11,
+   0,
+   13,
+   1,
+   "IMAGE"
+  ],
+  [
+   16,
+   12,
+   0,
+   13,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   17,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   18,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "① 模型加载",
+   "bounding": [
+    14,
+    166,
+    812,
+    730
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "② 提示词",
+   "bounding": [
+    454,
+    406,
+    1002,
+    420
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "③ 基础出图",
+   "bounding": [
+    1024,
+    -14,
+    482,
+    960
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "🔼 潜空间放大 ×1.5 + 二次采样 denoise 0.35",
+   "bounding": [
+    1494,
+    146,
+    392,
+    580
+   ],
+   "color": "#7a5ea8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "⑤ 解码 & 超分（可整体旁路）",
+   "bounding": [
+    1914,
+    26,
+    432,
+    640
+   ],
+   "color": "#8a7a3f",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "⑥ 输出",
+   "bounding": [
+    2334,
+    86,
+    572,
+    660
+   ],
+   "color": "#3f8a5e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.62,
+   "offset": [
+    -200,
+    900
+   ]
+  },
+  "frontendVersion": "1.49.6"
+ },
+ "version": 0.4
+}

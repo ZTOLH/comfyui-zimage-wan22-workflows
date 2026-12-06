@@ -1,0 +1,8 @@
+本仓库包含的工作流 JSON 基于 ComfyUI 官方工作流模板改写：
+
+  ComfyUI workflow templates
+  Copyright (c) 2023-present Comfy Org
+  Licensed under the MIT License
+  https://github.com/Comfy-Org/workflow_templates
+
+模型权重不随本仓库分发，版权与许可归各自作者所有。详见 README「许可与致谢」。

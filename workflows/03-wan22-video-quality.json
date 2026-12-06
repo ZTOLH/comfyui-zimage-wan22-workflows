@@ -1,0 +1,793 @@
+{
+ "id": "91f6bbe2-ed41-4fd6-bac7-71d5b5864ecb",
+ "revision": 0,
+ "last_node_id": 61,
+ "last_link_id": 108,
+ "nodes": [
+  {
+   "id": 37,
+   "type": "UNETLoader",
+   "pos": [
+    -30,
+    50
+   ],
+   "size": [
+    346.7470703125,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      94
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "wan2.2_ti2v_5B_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan2.2_ti2v_5B_fp16.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 38,
+   "type": "CLIPLoader",
+   "pos": [
+    -30,
+    190
+   ],
+   "size": [
+    350,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      74,
+      75
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan",
+    "cpu"
+   ]
+  },
+  {
+   "id": 39,
+   "type": "VAELoader",
+   "pos": [
+    -30,
+    350
+   ],
+   "size": [
+    350,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      76,
+      105
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    1190,
+    150
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 35
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 76
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      107
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "VAEDecodeTiled"
+   },
+   "widgets_values": [
+    256,
+    64,
+    33,
+    8
+   ],
+   "title": "VAEDecodeTiled（分块解码·防爆显存）"
+  },
+  {
+   "id": 57,
+   "type": "CreateVideo",
+   "pos": [
+    1200,
+    240
+   ],
+   "size": [
+    270,
+    78
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 107
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      108
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24
+   ]
+  },
+  {
+   "id": 58,
+   "type": "SaveVideo",
+   "pos": [
+    1200,
+    370
+   ],
+   "size": [
+    660,
+    450
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 108
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "WanVideo/wan22_quality",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 55,
+   "type": "Wan22ImageToVideoLatent",
+   "pos": [
+    380,
+    540
+   ],
+   "size": [
+    271.9126892089844,
+    150
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 105
+    },
+    {
+     "name": "start_image",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 106
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      104
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "Wan22ImageToVideoLatent"
+   },
+   "widgets_values": [
+    1280,
+    704,
+    81,
+    1
+   ]
+  },
+  {
+   "id": 56,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    540
+   ],
+   "size": [
+    274.080078125,
+    314
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      106
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    380,
+    260
+   ],
+   "size": [
+    425.27801513671875,
+    180.6060791015625
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 75
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      52
+     ]
+    }
+   ],
+   "title": "CLIP Text Encode (Negative Prompt)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "低对比度、过曝、静态画面、细节模糊、网格伪影、画面闪烁、人物变形、肢体扭曲、多余的手指、面部崩坏、水印、文字、logo、严重压缩噪点。"
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 6,
+   "type": "CLIPTextEncode",
+   "pos": [
+    380,
+    50
+   ],
+   "size": [
+    422.84503173828125,
+    164.31304931640625
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 74
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      46
+     ]
+    }
+   ],
+   "title": "CLIP Text Encode (Positive Prompt)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Low contrast. 江南古镇的清晨，一条窄河边，穿素色棉麻衬衫的年轻女子蹲在石阶上洗手，水面的涟漪一圈圈散开，远处乌篷船缓缓划过桥洞，晨雾在屋檐间流动。朦胧的暖金色侧光，柔和的冷调阴影。35mm 手持镜头，轻微呼吸感晃动，浅景深。"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 3,
+   "type": "KSampler",
+   "pos": [
+    850,
+    130
+   ],
+   "size": [
+    315,
+    262
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 95
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 46
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 52
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 104
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    20,
+    5.0,
+    "uni_pc",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 48,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    850,
+    20
+   ],
+   "size": [
+    210,
+    58
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 94
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      95
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    8
+   ]
+  },
+  {
+   "id": 59,
+   "type": "MarkdownNote",
+   "pos": [
+    -550,
+    10
+   ],
+   "size": [
+    480,
+    340
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Model Links",
+   "properties": {},
+   "widgets_values": [
+    "[Tutorial](https://docs.comfy.org/tutorials/video/wan/wan2_2\n) \n\n**Diffusion Model**\n- [wan2.2_ti2v_5B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors)\n\n**VAE**\n- [wan2.2_vae.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors)\n\n**Text Encoder**   \n- [umt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors)\n\n\nFile save location\n\n```\nComfyUI/\n├───📂 models/\n│   ├───📂 diffusion_models/\n│   │   └───wan2.2_ti2v_5B_fp16.safetensors\n│   ├───📂 text_encoders/\n│   │   └─── umt5_xxl_fp8_e4m3fn_scaled.safetensors \n│   └───📂 vae/\n│       └── wan2.2_vae.safetensors\n```\n"
+   ],
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 60,
+   "type": "MarkdownNote",
+   "pos": [
+    -30,
+    960
+   ],
+   "size": [
+    900,
+    620
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "使用说明",
+   "properties": {
+    "text": ""
+   },
+   "widgets_values": [
+    "## Wan2.2 TI2V-5B · 文生视频（质量版 / 720p 3.4 秒）\n\n画质优先：20 步、cfg 5，1280×704、81 帧 = 3.38 秒。\n\n**三步出片**\n1. 在「② 提示词」里写中文或英文画面描述（主体 + 动作 + 环境 + 光线 + 镜头运动）。\n2. 「④ 画幅与时长」改宽高与帧数（本版默认 1280×704、81 帧）。\n3. 点 Run（或 Ctrl+Enter）。首次运行要加载 10GB 主模型，约 2-3 分钟。\n\n**图生视频**：选中「③ 图生视频」组里的 LoadImage，按 Ctrl+B 取消旁路，上传首帧图即可。\n\n**官方推荐参数（本工作流已内置）**\n- 采样：20 步 / cfg 5.0 / uni_pc / simple / denoise 1.0 / ModelSamplingSD3 shift 8\n- 画幅：1280×704，帧数 81，fps 24\n- 文本编码器 CLIPLoader 的 device 必须留在 **cpu**：umt5 有 6.7GB，放显卡必爆显存\n\n**★ 关键改动：VAEDecodeTiled 分块解码**\n视频 VAE 若一次性解码 121 帧 720p，峰值显存会顶满 12GB 并把整机拖死（本机实测死机一次）。\n本工作流用 VAEDecodeTiled（tile 256 / overlap 64 / temporal 33 / temporal 8）分块解码，出片无接缝。\n不要把这个节点换回 VAEDecode。\n\n**实测耗时（RTX 5070 Ti Laptop 12GB / 32GB RAM）**\n| 配置 | 全流程 | 出片 |\n|---|---|---|\n| 1280×704 / 81 帧 / 20 步（本版） | 约 8 分钟 | 3.38 秒 |\n| 1280×704 / 81 帧 / 6 步 + Turbo LoRA（极速版） | 约 4 分钟 | 3.38 秒 |\n| 832×480 / 49 帧 / 8 步（冒烟） | 约 2 分钟 | 2.04 秒 |\n\n显存不足时：先降帧数到 49/33，再降分辨率到 960×544。\n内存不足时：关掉其它软件（本机 32GB 内存，跑 720p 时可用内存只剩 1-3GB）。\n"
+   ],
+   "color": "#432",
+   "bgcolor": "#653",
+   "shape": 1
+  },
+  {
+   "id": 61,
+   "type": "MarkdownNote",
+   "pos": [
+    900,
+    960
+   ],
+   "size": [
+    470,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "画幅与帧数",
+   "properties": {
+    "text": ""
+   },
+   "widgets_values": [
+    "### 画幅与帧数对照\n\n| 用途 | 宽×高 | 建议帧数 | 时长 |\n|---|---|---|---|\n| 16:9 标准（质量版默认） | 1280×704 | 81 | 3.38 秒 |\n| 16:9 长一点 | 1280×704 | 121 | 5.04 秒（内存压力大，见下） |\n| 竖屏 | 704×1280 | 81 | 3.38 秒 |\n| 480p 试片 | 832×480 | 81 | 3.38 秒 |\n| 方形 | 960×960 | 81 | 3.38 秒 |\n\n**规则**\n- 宽高必须是 **32 的倍数**，否则报错\n- 帧数必须是 **4n+1**（1、5、9、…、121），上限 121\n- fps 默认 24；改 16 更慢更稳，改 30 更快更飘\n- 121 帧实测会让可用内存掉到 1.3GB 以下（本机曾因此被杀进程），**默认用 81 帧**\n"
+   ],
+   "color": "#432",
+   "bgcolor": "#653",
+   "shape": 1
+  }
+ ],
+ "links": [
+  [
+   35,
+   3,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   46,
+   6,
+   0,
+   3,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   52,
+   7,
+   0,
+   3,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   74,
+   38,
+   0,
+   6,
+   0,
+   "CLIP"
+  ],
+  [
+   75,
+   38,
+   0,
+   7,
+   0,
+   "CLIP"
+  ],
+  [
+   76,
+   39,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   94,
+   37,
+   0,
+   48,
+   0,
+   "MODEL"
+  ],
+  [
+   95,
+   48,
+   0,
+   3,
+   0,
+   "MODEL"
+  ],
+  [
+   104,
+   55,
+   0,
+   3,
+   3,
+   "LATENT"
+  ],
+  [
+   105,
+   39,
+   0,
+   55,
+   0,
+   "VAE"
+  ],
+  [
+   106,
+   56,
+   0,
+   55,
+   1,
+   "IMAGE"
+  ],
+  [
+   107,
+   8,
+   0,
+   57,
+   0,
+   "IMAGE"
+  ],
+  [
+   108,
+   57,
+   0,
+   58,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 加载模型（已按 12GB 显存优化）",
+   "bounding": [
+    -50,
+    -20,
+    400,
+    453.6000061035156
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "③ 提示词（中文可用）",
+   "bounding": [
+    370,
+    -20,
+    448.27801513671875,
+    473.2060852050781
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "② 图生视频：选中 LoadImage 按 Ctrl+B 启用",
+   "bounding": [
+    -50,
+    450,
+    400,
+    420
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "④ 画幅与时长",
+   "bounding": [
+    370,
+    470,
+    291.9127197265625,
+    233.60000610351562
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.46462425349300085,
+   "offset": [
+    847.5372059811432,
+    288.7938392118285
+   ]
+  },
+  "frontendVersion": "1.27.10",
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0,
+  "VHS_MetadataImage": true,
+  "VHS_KeepIntermediate": true
+ },
+ "version": 0.4
+}
