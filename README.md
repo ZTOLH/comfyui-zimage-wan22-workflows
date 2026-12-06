@@ -128,6 +128,8 @@ python tools/download_models.py --comfy-dir "D:/ComfyUI"
 - 不要写 `no xxx`，改用正向描述
 - 想换构图要**改提示词**；只换种子基本只改细节
 
+> 更多现成中文提示词（12 条，含古风 / 人像 / 建筑 / 风景 / 插画）见 **[docs/prompt-templates.md](docs/prompt-templates.md)**。
+
 **分辨率表**（边长必须是 16 的倍数；成品边长 = 出图 × 3）
 
 | 比例 | 标准档 | 高清档 |
@@ -270,7 +272,8 @@ python tools/download_models.py --comfy-dir "D:/ComfyUI"
 │   └── 05-wan22-video-turbo.json
 ├── samples/                      # 示例图 / 样片
 ├── docs/
-│   └── models.md                 # 模型下载清单与直链
+│   ├── models.md                 # 模型下载清单与直链
+│   └── prompt-templates.md        # 12 条现成中文提示词
 ├── tools/
 │   └── download_models.py        # 一键下载模型（断点续传）
 ├── LICENSE                       # MIT
