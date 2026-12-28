@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Ururinta hawlaha shaqada ee ComfyUI ayaa dhab ahaantii lagu tijaabiyay laptop-ka 12 GB VRAM: 2 qoraal-in-sawir + 3 qoraal-si-fiidiyow ah oo isticmaalaya kaliya qodobbada asaasiga ah ee Comfy UI ⁇ ma jiraan xirmooyin qodobo ah, kaliya soo dejiso moodooyinka oo soo dhoofso JSON.
+Ururinta socodka shaqada ee ComfyUI ayaa dhab ahaantii lagu tijaabiyay laptop 12 GB VRAM ah: 2 qoraal-sawir + 3 qoraal-fiidiyowga oo la adeegsanayo kaliya qanjidhada muhiimka ah ee Comfy UI ⁇ ma jiraan xirmooyin node gaar ah, kaliya soo dejiso moodooyinka iyo soo dhoofso JSON.
 
 ## Muuqaalada
 
-- 01 Z-Image Turbo Tayada: 10242 → la'aan 1.5x → dib u soo saarista muunad → RealESRGAN 4x → 30722, ~57 s/image lagu cabiray
-- 02 Z-Image Turbo Fast: toos 10242 oo loogu talagalay qoraallada isku darka, ~ 24 s/image la cabbiro
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 tallaabo ~8 min, 480p/16 tallaabo~3 min 40 s, 720p/6 tallaabo + Turbo LoRA ~3 min 25 s
-- Qoraalka-video default; ka bax LoadImage si aad u bedesho image-to-video. VAE decoding Tiled hoos isticmaalka VRAM
-- Waxaa ka mid ah qoraalka soo dejinta qaabka dib loo bilaabi karo iyo waqtiga saxda ah ee la cabiray (ma ahan qiyaasta)
+- 01 Z-Image Turbo Tayada: 10242 → qarsoodi ah 1.5 × → resample → RealESRGAN 4 × → 30722, ~ 57 s / image qiyaasay
+- 02 Z-Image Turbo Fast: toos 10242 loogu talagalay qormooyinka isku dhafka, ~ 24 s / muuqaal la cabiray
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p / 20 tallaabooyinka ~ 8 min, 480p / 16 tallaabooyin ~ 3 min 40 s, 720p / 6 tallaabo + Turbo LoRA ~ 3 min 25 s
+- Qoraalka-fiidiyowga sida caadiga ah; unbypass LoadImage si aad ugu bedesho muuqaal-fiidiyoow. VAE decoding waxay yareysaa isticmaalka VRAM
+- Waxaa ku jira qoraalka soo dejinta ee la soo celin karo iyo waqtiyada dhabta ah ee la cabiray (ma aha qiyaaso)
 
 ## Bilowga degdegga ah
 
-Moodooyinka soo dejinta: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB oo ka yimid ModelScope, dib loo bilaabi karo).
-Nuqul faylasha JSON ka `workflows/` in `<ComfyUI>/user/default/workflows/`, cusbooneysiiso UI webka oo fur via Workflow → Browse Workflows.
-T2I kaliya edit codsiga wanaagsan; T2V sidoo kale ku tilmaamaan dhaqdhaqaaqa kamaradda (tusaale ahaan "slow horizontal pan").
-Wixii sawir-video ah, riix Ctrl+B on LoadImage ee kooxda 'image-to-video' si aad u soo baxdo oo aad u soo dejiso qaabka ugu horeeya.
+Soo dejiso moodooyinka: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB laga bilaabo ModelScope, dib loo bilaabi karo).
+Nuqulka faylasha JSON ka `workflows/` galay `<ComfyUI>/user/default/workflows/`, cusboonaysiiso UI web iyo furo via Workflow → Browse Workflows.
+T2I kaliya saxiix farriinta saxda ah; T2V sidoo kale ku tilmaam dhaqdhaqaaqa kamaradda (tusaale ahaan 'slow horizontal pan').
+Sawirka fiidiyowga, riix Ctrl + B on LoadImage kooxda 'sawir-fiidiyoow' si aad uga gudubto oo aad u soo geliso qaabkii ugu horreeyay.
 
 ## Shuruudaha
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB waxay u shaqeysaa xawaaraha degdegga ah / cadadka hoose), 32 GB RAM ayaa lagu talinayaa, ~ 35 GB disk; Windows ama Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB waxay u shaqeysaa xallinta degdegga ah / hooseeya), 32 GB RAM ayaa lagula talinayaa, ~ 35 GB disk; Windows ama Linux.
 
 ## Xogta
 
-- Marka la eego 720p / 20 tallaabo nidaamka RAM waa ka adag tahay VRAM; RAM ku filan oo aan lahayn ayaa barafsan kara mashiinka oo dhan.
-- Qalabka aan la shaqeyn karin (tusaale ahaan 121 qaab) waxaa si daacad ah loogu diiwaangeliyaa dhamaadka Shiinaha README.
+- 720p / 20 tallaabooyinka nidaamka RAM-ka ayaa ka adag VRAM; RAM aan ku filnayn wuxuu barafoobi karaa mashiinka oo dhan.
+- Qaababka aan la socon karin (tusaale ahaan 121 sawir) waxaa si sax ah loogu diiwaangeliyaa dhamaadka README ee Shiinaha.
 
 ## Liisanka & Lacagta
 
-[MIT](../../../LICENSE); xuquuqda daabacaadda ee noocaas ah waxay u taalaa daabacayaashooda, ka eeg NOTICE iyo docs/models.md.
+[MIT](../../../LICENSE); xuquuqda daabacaadda moodalku waxay u taalaa daabacayaasha ay ka soo jeedaan, eeg OGEYSIIS iyo docs/models.md.
 
 ---
 

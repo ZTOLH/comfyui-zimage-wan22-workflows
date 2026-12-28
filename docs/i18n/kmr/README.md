@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Komek ji pêvajoyên xebatê yên ComfyUI bi rastî li ser laptopeke 12 GB VRAM test kirin: 2 text-to-image + 3 text-to -video workflows bi tenê nodeyên core ComfyUI ⁇ no custom node packs, tenê download modêl û import JSON.
+Komek ji workflows ComfyUI bi rastî li ser laptop VRAM 12 GB ceribandin: 2 text-to-image + 3 text-to video workflows bikaranîna tenê ComfyUI core nodes ⁇ no pakêtên node takekesî, bi tenê download modelên û derhanîn JSON.
 
 ## Taybetî
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s / image pîvand
-- 02 Z-Image Turbo Fast: 10242 dirûst ji bo projeyên komîsyonê, ~ 24 s / image pîvandin
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p / 20 gav ~ 8 min, 480p / 16 gav ~ 3 min 40 s, 720p / 6 gav + Turbo LoRA ~ 3 min 25 s
-- Text-to-video bi default; bypass LoadImage ji bo veguherîna image-to-Video. Tiled VAE decoding kêmkirina bikaranîna VRAM
-- Di nav de rewşên download model resumable script û demên real pîvandin (ne texmîn)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5 × → resample → RealESRGAN 4 × → 30722, ~57 s / image pîvandî
+- 02 Z-Image Turbo Fast: rasterast 10242 ji bo pêşniyarên tevgerê, ~ 24 s / image pîvandin
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p / 20 gavan ~ 8 min, 480p / 16 gavan ~ 3 min 40 s, 720p / 6 gavan + Turbo LoRA ~ 3 min 25 s
+- Text-to-video bi default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding lowers VRAM use
+- Di nav de resumable model download script û real pîvandin timings (ne texmînên)
 
 ## Destpêkirina Zû
 
-Modela download: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ji ModelScope, resumable).
-Dosyayên JSON ji `workflows/` ji `<ComfyUI>/user/default/workflows/` re kopî bikin, UI-ya webê nûjen bikin û bi rêya Workflow → Browse Workflows vekirin.
-Ji bo T2I tenê ji bo guherandina prompt positive; ji bo T2V jî destnîşan tevgera camera (ji p.m. 'slow horizontal pan').
-Ji bo image-to-video, li ser LoadImage di 'image-to-Video' de ji bo derkevin û upload frame yekem bişîne Ctrl + B.
+Modêlên daxistinê: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ji ModelScope, dikare were nû kirin).
+Pelên JSON ji `workflows/` nav `<ComfyUI>/user/default/workflows/` kopî bikin, web UI nûve bikin û bi rêya Workflow ve vekin → Browse Workflows.
+Ji bo T2I bi tenê ji bo guherandina pozîtîfê; ji bo T2V jî tevgera kamerayê binav bikin (mînak: 'pan horizontal hêdî).
+Ji bo wêne-ji-video, Ctrl + B li ser LoadImage di koma 'image-to-video' de bitikîne da ku ew paşve bikşîne û çarçoveya yekemîn bar bike.
 
 ## Pêdiviyên
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB ji bo Fast / low-res dixebite), 32 GB RAM pêşniyarkirin, ~ 35 GB disk; Windows an Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ji bo bilez / kêm-res dixebite), 32 GB RAM tê pêşniyarkirin, ~ 35 GB disk; Windows an Linux.
 
 ## Notên
 
-- Di 720p / 20 gavên pergala RAM ji VRAMê re zor e; RAMê nefikirî dikare hemû makîneyê deş bike.
-- Konfigurasyonên ku nehatine meşandin (ji bo nimûne 121 frame) bi rastî di dawiya README ya Çînî de tê belge kirin.
+- Li 720p / 20 gavên sîstema RAM ji VRAMê zûtir e; RAM ne bes dikare tevahiya makîneyê sar bike.
+- Konfigurasyonên ku bi ser neketin (wek nimûne 121 çarçoveyan) di dawiya README ya Çînî de bi awayekî durustî hatine belgekirin.
 
 ## License & Credits
 
-[MIT](../../../LICENSE); mafên berhemanîna modela xwe ji weşanxaneyên wan yên têkildarî, dibînin NOTICE û docs/models.md.
+[MIT](../../../LICENSE); mafên nivîskariya modelê ji weşanxaneyên xwe re ne, bibînin NOTICE û docs/models.md.
 
 ---
 

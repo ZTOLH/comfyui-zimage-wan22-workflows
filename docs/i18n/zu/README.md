@@ -2,35 +2,35 @@
 
 # I-ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Iqoqo le-ComfyUI workflows lihlolwe ngempela kwi-laptop ye-12 GB VRAM: 2 text-to-image + 3 text-to -video workflows usebenzisa kuphela ama-comfyUI core nodes ⁇ akukho packs we-custom node, vele ulande amamodeli bese ungenisa i-JSON.
+Iqoqo le-ComfyUI workflows elihlolwe ngempela kwi-laptop ye-VRAM engu-12 GB: 2 umbhalo-kuya-esithombeni + 3 umbhalo-ukuya-kwevidiyo imisebenzi esebenzisa kuphela ama-node core ComfyUI ⁇ awekho amaphakethe we-node ngokwezifiso, vele ulande amamodeli bese ungenisa i-JSON.
 
 ## Izici
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image elinganisiwe
-- 02 Z-Image Turbo Fast: 10242 ngqo kumadokhumenti okuhlanganiswa, ~ 24 s/image elinganisiwe
-- 03/04/05 Wan2.2 TI2V-5B amavidiyo: 720p/20 izinyathelo ~ 8 amaminithi, 480p/16 izinyathelo ~ 3 amaminithi 40 amasekhondi, 720p/6 izinyathelo + Turbo LoRA ~ 3 ammin 25 amasekhonti
-- Umbhalo-kuya-vidiyo ngokuzenzakalelayo; unbypass LoadImage ukuze ushintshele kumfanekiso-kuya kuvidiyo.
-- Kuhlanganisa imodeli yokuqaliswa kabusha yeskripthi sokulanda kanye nesikhathi sangempela esilinganisiwe (hhayi ukulinganisa)
+- 01 Ikhwalithi ye-Z-Image Turbo: 10242 → i-latent 1.5× → resample → RealESRGAN 4× → 30722, ~ 57 s / isithombe esilinganisiwe
+- 02 Z-Image Turbo Fast: ngqo 10242 ngoba ukwakheka drafts, ~ 24 s / isithombe kulinganiswa
+- 03/04/05 Wan2.2 TI2V-5B amavidiyo: 720p / 20 izinyathelo ~ 8 amaminithi, 480p / 16 izinyathelo ~ 3 imiz 40 s, 720p / 6 izinyathelo + Turbo LoRA ~ 3 amaminithi 25 s
+- Umbhalo-to-video ngokuzenzakalelayo; unbypass LoadImage ukushintshela esithombeni-to-ividiyo. Tiled VAE decoding kunciphisa VRAM ukusetshenziswa
+- Kuhlanganisa ukulandwa kweskripthi semodeli okuvuselelekayo kanye nezikhathi ezilinganisiwe zangempela (hhayi izilinganiso)
 
 ## Qala Ngokushesha
 
-Amamodeli okulanda: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB kusuka ku-ModelScope, ivuselelwa).
-Kopisha amafayela we-JSON kusuka ku-`workflows/` aye ku-ZTF1Z, uvuselele i-UI yewebhu bese uvula nge-Workflow → Browse Workflows.
-Ukuze T2I nje ukuhlela umyalezo omuhle; ngoba T2V futhi achaze ukunyakaza ikhamera (isb 'pan kancane horizontal').
-Ukuze usebenzise isithombe-kuya-vidiyo, cindezela uCtrl+B ku-LoadImage eqenjini elithi 'isithombe kuya kuvidiyo' ukuze uyigweme bese ulayisha ifreyimu yokuqala.
+Ukulanda amamodeli: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB kusuka ku-ModelScope, okuvuselelekayo).
+Kopisha amafayela e-JSON kusuka ku-`workflows/` kuya ku-ZPT1Z, uvuselele i-web UI bese uyivula nge-Workflow → Browse Workflows.
+Ku-T2I mane uhlele umyalo omuhle; ku-T2V futhi uchaze ukunyakaza kwekhamera (isib. 'ukuhamba kancane okuqondile').
+Ukuze ushintshe isithombe sibe ividiyo, cindezela okuthi Ctrl+B ku-LoadImage eqenjini elithi 'isithombe sibe ividiyo' ukuze uyishintshe bese ulayisha ifreyimu yokuqala.
 
 ## Izidingo
 
-I-ComfyUI 0.34.0+, i-12 GB ye-VRAM (i-8 GB isebenza ngejubane / ukuqaqamba okuphansi), i-32 GB ye-RAM enconyiwe, ~ 35 GB yediski; Windows noma iLinux.
+I-ComfyUI 0.34.0+, i-12 GB VRAM (8 GB isebenza ngesivinini esisheshayo / esiphansi), i-32 GB RAM inconyelwe, ~ 35 GB disk; Windows noma iLinux.
 
 ## Amanothi
 
-- Nge 720p / 20 izinyathelo uhlelo RAM kuncane VRAM; ingekho ngokwanele RAM kungavala umshini wonke.
-- Izilungiselelo ezingaphumelelanga (isb. izikrini ezingu-121) ziqoshwe ngokwethembeka ekupheleni kwe-README yaseChina.
+- Ngo-720p / 20 izinyathelo uhlelo lwe-RAM luqinile kune-VRAM; i-RAM enganele ingamisa umshini wonke.
+- Ukucushwa okuhlulekile ukugijima (isibonelo, amafreyimu angu-121) kubhalwe ngokwethembeka ekugcineni kwe-README yaseChina.
 
 ## Amalayisense Nezikweletu
 
-[MIT](../../../LICENSE); amalungelo okukopisha emodeli angabakhi bawo, bheka INTHOLA nama-docs/models.md.
+[MIT](../../../LICENSE); amalungelo okushicilela amamodeli angabakushicileli babo, bheka ISIZINDAZO kanye nama-docs/models.md.
 
 ---
 
