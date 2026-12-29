@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Zbierka pracovných postupov ComfyUI bola skutočne testovaná na portfóliách VRAM s rozlohou 12 GB: 2 text-to-image + 3 text-to -video pracovné postupy pomocou iba jadrových uzlov ComfyUI ⁇ žiadne vlastné uzly, stačí stiahnuť modely a importovať JSON.
+Súbor ComfyUI workflowov, ktoré boli skutočne testované na laptopi s 12 GB VRAM: 2 workflowy text-to-image a 3 workflowy text-to-video pomocou len základných uzlov ComfyUI – bez vlastných balíkov uzlov, stačí stiahnuť modely a importovať JSON.
 
 ## Vytváranie
 
-- 01 Z-Image Turbo Kvalita: 10242 → latenčné 1,5× → opätovné vzorky → RealESRGAN 4× → 30722, ~57 s/obraz meraný
-- 02 Z-Image Turbo Fast: priame 10242 pre návrhy kompozície, merané ~ 24 s/obraz
-- 03/04/05 Wan2.2 TI2V-5B videá: 720p/20 kroky ~ 8 min, 480p/16 kroky ~ 3 min 40 s, 720p/6 kroky + Turbo LoRA ~ 3 min 25 s
-- Text-to-video predvolene; prejsť LoadImage pre prechod na obrázok-to-video.
-- Zahŕňa opätovne preberateľný modelový stiahnutie skript a skutočné merané načasovanie (nie sú odhady)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image merané
+- 02 Z-Image Turbo Rýchle: priamo 1024² pre návrhy, ~24 s/image merané
+- 03/04/05 Wan2.2 TI2V-5B videá: 720p/20 krokov ~8 min, 480p/16 krokov ~3 min 40 s, 720p/6 krokov + Turbo LoRA ~3 min 25 s
+- Predvolené je text na video; odstránenie LoadImage pre prehľadanie na obrázok na video. Tiled VAE dekódovanie zníži použitie VRAM
+- Zahŕňa skript pre obnovenie stiahnutia modelu a skutočne merané časy (nie odhady)
 
 ## Rýchly začiatok
 
-Modelky pre stiahnutie: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB z ModelScope, opätovné).
-Kopírovať súbory JSON z `workflows/` do `<ComfyUI>/user/default/workflows/`, osviežiť webový UI a otvoriť cez Workflow → Prehľadávať pracovné postupy.
-V prípade T2I jednoducho upravte pozitívny bod; v prípade T2V tiež popíšte pohyb fotoaparátu (napr. "pomalá horizontálna panel").
-Ak chcete obrázok na video, stlačte tlačidlo Ctrl+B v skupine LoadImage v časti "obraz na video", aby ste ho odbočili a nahráli prvý rámec.
+Stiahnutie modelov: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB z ModelScope, obnoviteľné)
+Skopírujte JSON súbory z `workflows/` do `<ComfyUI>/user/default/workflows/`, obnovte webový rozhranie a otvoríte cez Workflow → Prehľad pracovných postupov
+Pre T2I stačí upraviť pozitívny prompt; pre T2V je potrebné opísať pohyb kamery (napr. „pozdný horizontálny pohyb“)
+Pre obrázok na video stlačte Ctrl+B v LoadImage v skupine „obrázok na video“, aby ste odstránili blok a nahrali prvú rámec
 
 ## Požiadavky
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB funguje pre rýchle/ nízke rozlíšenie), odporúčané 32 GB RAM, disky s objemom ~ 35 GB; Windows alebo Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB je dostatočné pre rýchle/nižšiu rozlíšenie), 32 GB RAM odporúčané, ~35 GB disku; Windows alebo Linux
 
 ## Poznámky
 
-- Pri 720p / 20 krokov je systém RAM prísnejší ako VRAM; nedostatočný RAM môže zmraziť celý stroj.
-- Konfigurácie, ktoré sa nevyvinuli (napr. 121 rámov), sú čestne dokumentované na konci čínskeho README.
+- Pri 720p / 20 krokoch je pamäť systému úzkejší ako VRAM; nedostatočná pamäť môže zastaviť celý počítač
+- Konfigurácie, ktoré sa nepodarilo spustiť (napr. 121 rámec), sú pravdivy opísané na konci čínskej README
 
 ## Licencia a kreditné prostriedky
 
-[MIT](../../../LICENSE); autorské práva na vzor patria ich príslušným vydavateľom, pozri POZNÁVANIE a doklady/models.md.
+[MIT](../../../LICENSE); autorské práva modelov patrí ich výrobcům, pozrite si NOTICE a súbor docs/models.md.
 
 ---
 
