@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-O se aoina o galuega a ComfyUI na faʻataʻitaʻia i luga o se komepiuta feaveaʻi VRAM 12 GB: 2 tusitusiga-i-faʻataʻiga + 3 tusitusiga-i le vitio galuega e faʻaaoga ai naʻo ComfyUI autu node ⁇ leai ni masani node packs, na ona sii mai faʻatusa ma aumai le JSON.
+O se tuufaatasiga o ComfyUI workflows moni tofotofoina i luga o se 12 GB VRAM komepiuta feaveai: 2 mau-e-ata + 3 mau-e vitio workflows faaaogaina na nodes autu ComfyUI ⁇ leai se tu masani node afifi, na sii mai le faataitaiga ma faaulufale mai le JSON.
 
 ## Vaega
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
-- 02 Z-Image Turbo Fast: tuusao 10242 mo ata o le tuufaatasiga, ~ 24 s / ata fuaina
-- 03/04/05 Wan2.2 TI2V-5B vitio: 720p/20 laasaga ~8 min, 480p/16 laasaga ~3 min 40 s, 720p/6 laasaga + Turbo LoRA ~3 min 25 s
-- Faʻamatalaga i le vitio e pei ona masani ai; faʻavaivaia LoadImage e fesuiaʻi i ata-i-vitio.
-- E aofia ai le resumable model download script ma taimi moni fuaina (e le o fuafuaina)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image fuaina
+- 02 Z-Image Turbo Fast: tuusao 10242 mo ata tusia, ~ 24 s / faatusa fuaina
+- 03/04/05 Wan2.2 TI2V-5B vitio: 720p / 20 laasaga ~ 8 min, 480p / 16 laasaga ~ 3 min 40 s, 720p / 6 laasaga + Turbo LoRA ~ 3 min 25 s
+- Faʻamatalaga-i-ata e ala i le faʻaaogaina; unbypass LoadImage e fesuiaʻi ai i ata-i-vitio. O le VAE decoding o loʻo faʻaitiitia ai le faʻaogaina o le VRAM
+- E aofia ai resumable faataitaiga download tusitusiga ma moni fuaina timings (e le o ni tala faatatau)
 
 ## Amata vave
 
-Download faataitaiga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB mai ModelScope, resumable).
-Kopi faila JSON mai `workflows/` i `<ComfyUI>/user/default/workflows/`, faafou le Uepi UI ma tatala e ala Workflow → Browse Workflows.
-Mo T2I na faasaʻo le poloaiga lelei; mo T2V faamatala foi le gaoioiga o le mea pueata (eg "maneta pan faalava").
-Mo ata i le vitio, kiliki Ctrl + B i luga o LoadImage i le 'Ata-i-Vitio' vaega e faʻateʻaina ai ma upload se ata muamua.
+Sii mai faataitaiga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB mai ModelScope, resumable).
+Kopi faila JSON mai le `workflows/` i le `<ComfyUI>/user/default/workflows/`, faʻafouina le web UI ma tatala e ala i Workflow → Browse Workflows.
+Mo T2I na o le faasaʻo lelei vave; mo T2V faamatala foi mea pueata gaoioiga (eg 'taugofie pan faalava').
+Mo le ata-i-vitio, fetaomi Ctrl+B i luga o le LoadImage i le vaega 'image-to-video' e toe faʻafoʻi ai ma lafoina se muamua faʻavaa.
 
 ## Manaoga
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB galue mo anapogi / maualalo-faʻamalamalamaina), 32 GB RAM fautuaina, ~ 35 GB tisiki; Pupuni po o Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB galue mo anapogi / maualalo-res), 32 GB RAM fautuaina, ~ 35 GB tisiki; Windows poʻo Linux.
 
 ## Faʻamatalaga
 
-- I 720p / 20 laasaga faiga RAM e sili atu ona faigata nai lo VRAM; le lava o RAM mafai ona aisa ai le masini atoa.
-- O configurations e le mafai ona tamoe (eg 121 frames) ua faamauina faamaoni i le faaiuga o le README Saina.
+- I le 720p / 20 laasaga o le RAM faiga e sili atu ona faigata nai lo VRAM; lava RAM mafai faʻamaluluina le masini atoa.
+- Faʻatulagaina e le mafai ona tamoe (eg 121 faʻataʻitaʻiga) o loʻo tusia i le faamaoni i le faaiuga o le Saina README.
 
 ## Laisene & Faaunetupe
 
-[MIT](../../../LICENSE); o le faataitaiga e umia ai aia tatau a le aufaasālalau, tagaʻi i LE FAAMATALAGA ma pepa aloaia/models.md.
+[MIT](../../../LICENSE); o le faʻataʻitaʻiga o puletaofia e ana ia latou tagata lolomitusi, vaʻai FAAALIGA ma docs/models.md.
 
 ---
 

@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# De stêd hat in oerflak fan 2,5 km² en in befolking fan sa'n 10.000 minsken (31 desimber 2014).
+#  ⁇ ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-De 12e iuwske tekst fan it boek is yn deselde styl skreaun as dy fan 'e 13e-iuwske, mar mei in oare stavering: "De twa keningen" (de beide keningskippen binne net te ûnderskieden) en "De trije keningen".
+ ⁇ No custom node packs, just download the models and import the JSON. A collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to video workflows using only ComfyUI core nodes ⁇ no custom node pacts, just downloaded the models and Imported the JSON
 
 ## Funksjes
 
-- De stêd hat in oerflak fan 10,2 km² en is de haadstêd fan 'e provinsje mei 37.548 ynwenners (2009).
-- 02 Z- Image Turbo Fast: direkt 1024² foar komponintkonsepten, ~24 s/ ôfbylding mjitten
-- 2015 - De Fryske Top 40: 3e op 'e ranglist mei 7.869,- en de Nederlânske Top 50: #2 mei 2.000,-
-- Standert tekst-nei-fideo; omgean LoadImage om te wikseljen nei ôfbylding-nei -fideos. Tegel VAE dekodering fermindert VRAM gebrûk
-- Omfettet it werhelling fan model- ynlaadskript en echte mjitte tiidsferrin (net skattingen)
+-  ⁇ Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
+-  ⁇ Z-Image Turbo Fast: direct 10242 for composition drafts, ~24 s/image measured
+-  ⁇ ⁇ ⁇ 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+-  ⁇ Text-to-video by default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding lowers VRAM use
+-  ⁇ Includes resumable model download script and real measured timings (not estimates)
 
 ## Snelstart
 
-De stêd hat likernôch 35.000 ynwenners (2010).
-De stêd is yn de jierren '60 fan de 20e iuw ûntstien as in sintrum foar it ferwurkjen en ferkeapjen fan hout.
-De 2e iuw f.Kr. is in tiidrek yn de skiednis fan it Midden-Easten (de Aldheid).
-Foar ôfbylding-nei-fideo, druk op Ctrl+B op LadenAfbeelding yn de 'ôfbylding nei fideo' groep om it te oerslaan en in earste frame te laden.
+ ⁇ Models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable)
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ ️ ⁇ ✨ ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
+ ⁇ T2I: change the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️ ⁇ 🏼 ♂️ ⁇ ♀️
 
 ## Fersiken
 
-De 128 GB-ferzje hat in RAM fan 30 GB, de 64 GB-versie hat 512 MB en de 1 TB-fersje hat 1 GB.
+ ⁇ ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Notysje
 
-- Yn 1978 waard de tsjerke ferboud ta in nije tsjerke, dy't yn it jier dêrop al wer sletten waard.
-- De earste fermelding fan it doarp (1276) komt út in akte fan de stêd Ljouwert.
+-  ⁇ At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ 💪 ⁇ 🇪 ⁇ ✨ ⁇ 🇪 ⁇ 🔥 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
 
 ## Lisinsje en tankbewiis
 
-[MIT](../../../LICENSE); model copyrights hearre ta har respektivelike útjouwers, sjoch NOTICE en docs/models.md
+ ⁇ [MIT]{\ LICENSE}); the model copyrights belong to their respective publishers, see NOTICE and docs/models.md.
 
 ---
 
