@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Bailiúchán de shreabhadh oibre ComfyUI a thástáladh i ndáiríre ar ríomhaire glúine VRAM 12 GB: 2 shreabhán oibre téacs-le-íomhá + 3 shreabháil oibre téacs le físe ag baint úsáide as nóid lárnacha ComfyUI amháin ⁇ gan pacáistí nóid saincheaptha, ní gá ach na samhlacha a íoslódáil agus an JSON a allmhairiú.
+Leagan ComfyUI agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach
 
 ## Features
 
-- 01 Z-Image Turbo Cáilíocht: 10242 → latente 1.5 × → athshampla → RealESRGAN 4 × → 30722, ~ 57 s / íomhá tomhaiste
-- 02 Z-Image Turbo Fast: díreach 10242 le haghaidh dréachtaithe comhdhéanta, ~ 24 s / íomhá tomhaiste
-- 03/04/05 Wan2.2 Físeáin TI2V-5B: 720p / 20 céimeanna ~ 8 nóiméad, 480p / 16 céimeanna ~ 3 nóiméad 40 s, 720p / 6 céimeanna + Turbo LoRA ~ 3 nóiméad 25 s
-- Téacs go físeán de réir réamhshocraithe; unbypass LoadImage chun aistriú chuig íomhá go físeán. Íoslaghdaíonn díchódáil VAE tiled úsáid VRAM
-- Cuimsíonn sé scripte íoslódála samhlacha a d'fhéadfaí a athdhearbhú agus amanna tomhais iarbhír (ní meastacháin)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
+- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+- Tá díreach agus iad ar fáil chun LoadImage a thabhairt leis an t-íomhá agus a chur in iomdáil. Tá VAE agus díreach ar fáil leis an t-íomhá
+- Tá an script deimhe agus an cinníocht ár éifeacht (níos mó ná bád)
 
 ## Tosaíocht Ceart
 
-Múnlaí a íoslódáil: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ó ModelScope, in-athnuaite).
-Cóipeáil comhaid JSON ó `workflows/` go `<ComfyUI>/user/default/workflows/`, athnuachan an UI gréasáin agus oscail trí Sreabhadh Oibre → Sreabháin Oibre Brabhsála.
-I gcás T2I ní gá ach an t-iarratas dearfach a chur in eagar; i gcás T2V déan cur síos freisin ar ghluaiseacht na ceamara (e.g. 'pan cothrománach mall').
-Chun íomhá a chur ar fhíseán, brúigh Ctrl + B ar LoadImage sa ghrúpa 'íomhá a thabhairt ar fhíseáin' chun é a sheachaint agus an chéad fráma a uaslódáil.
+Baint ar an módlaí: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ó ModelScope, deimhe)
+Cuir an t-íomhá JSON i `<ComfyUI>/user/default/workflows/`, fáil an web UI agus d'fhéach ar Workflow → Browse Workflows
+Chun T2I, baint an phróimhín; chun T2V, baint an camra agus an t-íomhá (mar 'slow horizontal pan')
+Chun íomhá agus tóir, baint Ctrl+B ar LoadImage i gcomhar a chur in iomdáil chun a chur in iomdáil agus a chur in iomdáil
 
 ## Requirements
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB ag obair le haghaidh tapa / íseal-res), 32 GB RAM molta, ~ 35 GB diosca; Windows nó Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB faoi fáil agus fáil leis an t-íomhá), 32 GB RAM, ~35 GB disk; Windows nó Linux
 
 ## Nótaí
 
-- Ag 720p / 20 céim tá RAM córas níos dlúithe ná VRAM; is féidir le RAM neamhleor an meaisín iomlán a reo.
-- Déantar comhdhéanamh nach d'éirigh leo a reáchtáil (e.g. 121 fráma) a dhoiciméadú go hionraic ag deireadh an README Sínis.
+- Ar 720p / 20 steps, tá an t-íomhá ar fáil agus an t-íomhá ar fáil; níor bheith ar fáil leis an t-íomhá
+- Tá an chúiseáil a bhí ag cur iad (mar 121 frame) agus tá an cinníocht ar fáil i gceart i dtír an Gaeilge i nGhealáin README
 
 ## Ceadúnas & Creidtí
 
-[MIT](../../../LICENSE); is le foilsitheoirí faoi seach a bhaineann cóipchearta na múnlaí, féach NOTICE agus docs/models.md.
+[MIT](../../../LICENSE); agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí
 
 ---
 
