@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# Sèl kote ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Yon koleksyon nan workflows ComfyUI aktyèlman teste sou yon 12 GB VRAM laptop: 2 tèks-a-imag + 3 tèks-to-videyo workflows lè l sèvi avèk sèlman ComfyUI nwaye nòt ⁇ pa gen okenn pake Custom node, jis telechaje modèl yo ak enpòte JSON la.
+Kote kote workflow ComfyUI ki te teste nan laptop 12 GB VRAM: 2 workflow text-to-image + 3 workflow text-to-video ak moun kote node ComfyUI - pas pèmèt node, tout twa model ak importe JSON.
 
 ## Karakteristik
 
-- 01 Z-Image Turbo Kalite: 10242 → laten 1.5× → resample → RealESRGAN 4× → 30722, ~57 s / imaj mezire
-- 02 Z-Image Turbo Fast: dirèk 10242 pou desen konpozisyon, ~ 24 s / imaj mezire
-- 03/04/05 Wan2.2 TI2V-5B videyo: 720p/20 etap ~ 8 min, 480p/16 etap ~ 3 min 40s, 720p/6 etap + Turbo LoRA ~ 3 min 25s
-- Tèks-a-videyo pa default; revoke LoadImage pou chanje nan imaj-a-vidyo. Tiled VAE dekodi diminye itilizasyon VRAM
-- Gen ladan scripts download modèl resumable ak tan mezire reyèl (pa estimasyon)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image mesye
+- 02 Z-Image Turbo Fast: direk 1024² pou draft kompozisyon, ~24 s/image mesye
+- Wan2.2 TI2V-5B video: 720p/20 etap ~8 min, 480p/16 etap ~3 min 40 s, 720p/6 etap + Turbo LoRA ~3 min 25 s
+- Text-to-video par defaut; dekòt LoadImage pou chengye nan image-to-video. Dekode VAE a kote genyen mèt pèmèt redukti utilizasyon VRAM
+- Pase resumable pèmèt downlòd model ak temps mesye (pas estimasyon)
 
 ## Kòmanse rapid
 
-Download modèl: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB soti nan ModelScope, resumable).
-Kopi JSON dosye soti nan `workflows/` nan `<ComfyUI>/user/default/workflows/`, refresh entènèt UI a ak louvri atravè Workflow → Navigasyon Workflows.
-Pou T2I jis modifye pwomèt la pozitif; pou T2V tou dekri mouvman kamera (egzanp "lòt pan orizontal").
-Pou imaj-a-videyo, peze Ctrl + B sou LoadImage nan gwoup la 'image-to-video' pou revoke li epi telechaje yon premye kad.
+Downlòd model: ZTP*Z (~35 GB di ModelScope, resumable)
+Kòpi fayel JSON den ZTP*Z nan `<ComfyUI>/user/default/workflows/`, refresch l'interfez web ak ouvri via Workflow → Browse Workflows
+Pou T2I, modifye prompt pozitif; pou T2V, deskiye mouvman kamera (par exemple 'pan horizontal lent')
+Poul image-to-video, pres Ctrl+B nan LoadImage dwe 'image-to-video' pou dekòt l ak uplòd fwa prwen
 
 ## Rechèch
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB travay pou vit / ki ba-resolisyon), 32 GB RAM rekòmande, ~ 35 GB disk; Windows oswa Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB genyen pou vèlit/low-res), 32 GB RAM rekomend, ~35 GB diske; Windows ou Linux
 
 ## Nòt
 
-- Nan 720p / 20 etap sistèm RAM se pi sere pase VRAM; RAM ensifizan ka frèt machin nan tout antye.
-- Konfigurasyon ki pa kouri (egzanp 121 ankadreman) yo dokimante onètman nan fen README Chinwa a.
+- A 720p / 20 etap, mèt RAM genyen plis tan VRAM; RAM insufisyan kapab fè tout mache fèk
+- Konfigurasyon ki fèk nan run (par exemple 121 frame) genyen dokumentasyon honnet nan pèmèt kreyòl README chinois
 
 ## Lisans & Kredi
 
-[MIT](../../../LICENSE); modèl copyright yo posede pa piblikatè respektif yo, gade NOTICE ak docs/models.md.
+[MIT](../../../LICENSE); kòpriwòt modyel a te pèmèt nan yon publikat ki reyèl, jwenn NOTIS ak docs/models.md.
 
 ---
 
