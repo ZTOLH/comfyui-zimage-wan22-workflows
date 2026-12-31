@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-ComfyUI lan-fluxuen bilduma bat benetan probatu da 12 GB-ko VRAM ordenagailu eramangarri batean: 2 testu-irudi + 3 testu-bideo lan-fluxu ComfyUI oinarrizko nodoak soilik erabiliz - ez dago nodo pakete pertsonalizaturik, deskargatu ereduak eta inportatu JSON.
+ComfyUI workflow batzuk, 12 GB VRAMeko laptop batean egiten diren, zehaztutakoak dira: 2 text-to-image + 3 text-to-video workflow, ComfyUI erdiko nodoen bidez — ez dagoen nodoen paketeak, baina modeloak deskargatu eta JSONa importatu behar ditu.
 
 ## Berezitasunak
 
-- 01 Z-Image Turbo Quality: 1024² → ezkutuan 1.5× → birlagin → RealESRGAN 4× → 3072², ~ 57 s/irudia neurtuta
-- 02 Z-Image Turbo Fast: zuzeneko 1024² konposizio-zirriborroetarako, ~24 s/irudi neurtuta
-- 05/03/04 Wan2.2 TI2V-5B bideoak: 720p/20 urrats ~8 min, 480p/16 urrats ~3 min 40 s, 720p/6 urrats + Turbo LoRA ~3 min 25 s
-- Testu-bideo lehenespenez; desbideratu LoadImage iruditik bideora aldatzeko. Tiled VAE deskodetzeak VRAM erabilera murrizten du
-- Eredua deskargatzeko gidoia eta neurtutako denbora errealak barne hartzen ditu (ez estimazioak)
+- 01 Z-Image Turbo Kalitatea: 1024² → latente 1.5× → berrezarri → RealESRGAN 4× → 3072², ~57 s/izena egiten dugu
+- 02 Z-Image Turbo Hiru: 1024² direkzioa komposizioen proiektuak erabiltzeko, ~24 s/izena egiten dugu
+- Wan2.2 TI2V-5B videoak: 720p/20 pasoa ~8 min, 480p/16 pasoa ~3 min 40 seg, 720p/6 pasoa + Turbo LoRA ~3 min 25 seg
+- Testua videoa daude; LoadImagea ez dagoelako aldatu behar da, irudi-egoera batean. Tiled VAE deskribatzailea VRAM erabilera txiki bat egiten du
+- Modelen deskargak erabiltzen ditu eta aurreikustea ez du, ez da egiazkoak
 
 ## Azkar hasi
 
-Deskargatu ereduak: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ModelScope-tik, berrezarri daiteke).
-Kopiatu JSON fitxategiak `workflows/`-tik `<ComfyUI>/user/default/workflows/`-ra, freskatu webeko interfazea eta ireki Workflow → Arakatu lan-fluxuak.
-T2I-rako gonbita positiboa editatu besterik ez dago; T2V-rako kameraren mugimendua ere deskribatu (adibidez, 'panorama horizontal motela').
-Iruditik bideorako, sakatu Ctrl+B LoadImage-n 'iruditik bideora' taldean, hura desbideratzeko eta lehen fotograma kargatzeko.
+Modelen deskarga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ModelScope-tik, berriz deskargatzeko)
+`workflows/`-tik JSON fita kopiatu `<ComfyUI>/user/default/workflows/`-ra, web UIa berrezarri eta Workflow → Browse Workflows bidez ireki
+T2I edo T2V edo irudi-egoera batean, positibo prompta editatu; T2V edo irudi-egoera batean, kamera-mugimendua deskribatu (adibidez: 'horizontala zehar mugitu')
+Irudi-egoera videoan, LoadImagea 'irudi-egoera videoa' grupoan Ctrl+B presioa aplikatuz, ez dagoelako aldatu eta lehen irudi bat aurreikustu
 
 ## Beharrezkoak
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB funtzionatzen du azkar/erresoluzio baxurako), 32 GB RAM gomendatzen da, ~ 35 GB diskoa; Windows edo Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB arrakastarazko/txikiak, 32 GB RAM erabiltzen dugu, ~35 GB disko; Windows edo Linux
 
 ## Oharrak
 
-- 720p / 20 urratsetan sistema RAM VRAM baino estuagoa da; RAM nahikorik ezak makina osoa izoztu dezake.
-- Exekutatu ez diren konfigurazioak (adibidez, 121 fotograma) zintzotasunez dokumentatzen dira Txinako READMEren amaieran.
+- 720p / 20 pasoan, sistema RAMa zeharkatzen da VRAM bidez; RAM falta daitezkeen, egiazkoak ez dira
+- Ez dagoela jokatu dauden konfigurazioak (adibidez, 121 irudi) Chineseari esker dokumentatuta dago, READMEaren aurretik.
 
 ## Lizentzia eta kredituak
 
-[MIT](../../../LICENSE); ereduaren egile-eskubideak dagozkien argitaletxeenak dira, ikus OHARRA eta docs/models.md.
+[MIT](../../../LICENSE); model copyrighten pertsona zorionak dituzte, gauzatu NOTICE eta docs/models.md.
 
 ---
 

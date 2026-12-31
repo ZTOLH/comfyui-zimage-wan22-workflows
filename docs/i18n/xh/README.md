@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# IComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B
+# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Ingqokelela ye-ComfyUI workflows eneneni ivavanyiwe kwi-laptop ye-VRAM ye-12 GB: i-2 text-to-image + 3 text-to-video workflows kusetyenziswa kuphela i-ComfyUI core nodes - akukho zipakethi ze-node zesiqhelo, khuphela nje iimodeli kwaye ungenise i-JSON.
+Ukwenza ya ComfyUI ya workflows ezingeza kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwenza koko kwen
 
 ## Iimpawu
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image elinganisiweyo
-- 02 Z-Image Turbo Fast: ngqo 10242 kwimiqulu yokwakheka, ~ 24 s / umfanekiso olinganisiweyo
-- 03/04/05 Wan2.2 TI2V-5B iividiyo: 720p/20 amanyathelo ~8 min, 480p/16 amanyathelo ~3 min 40 s, 720p/6 amanyathelo + Turbo LoRA ~3 min 25 s
-- Umbhalo-ukuya kwividiyo ngokungagqibekanga; unbypass LoadImage ukuguqula umfanekiso-ukuya kuvidiyo. Iithayile zeVAE zokukhuphela zinciphisa ukusetyenziswa kweVRAM
-- Iquka iskripthi sokukhuphela imodeli esinokuphinda sisetyenziswe kunye namaxesha okwenene alinganisiweyo (hayi uqikelelo)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
+- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
+- Includes resumable model download script and real measured timings (not estimates)
 
 ## Qalisa Ngokukhawuleza
 
-Umxokozelo weemodeli: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ukusuka kwiModelScope, ezinokuphinda zisetyenziswe).
-Khuphela iifayile ze-JSON ukusuka kwi-`workflows/` ukuya kwi- `<ComfyUI>/user/default/workflows/`, hlaziya i-web UI uze uyivule nge-Workflow → Browse Workflows.
-Kwi-T2I hlela nje umyalelo omhle; kwi-T2V kwakhona uchaze intshukumo yekhamera (umzekelo 'ukuhamba kancinci ngokuthe tyaba').
-Kwimifanekiso eya kwividiyo, cinezela u-Ctrl+B kuLoadImage kwiqela 'lokuguqula imifanekiso ibe yividiyo' ukuze uyisuse uze ulayishe isakhelo sokuqala.
+Download models: ZTP*Z (~35 GB from ModelScope, resumable).
+Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
+For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
 
 ## Iimfuno
 
-I-ComfyUI 0.34.0+, 12 GB VRAM (8 GB isebenza ngesantya esiphezulu / esisezantsi), i-32 GB ye-RAM iyacetyiswa, ~ 35 GB yediski; Windows okanye iLinux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Amanqaku
 
-- Kwi-720p / 20 amanyathelo inkqubo ye-RAM ingqongqo kuneVRAM; i-RAM engonelanga inokubamba umatshini wonke.
-- Iinkqubo ezingaphumelelanga ukusebenza (umzekelo iifreyimu ezili-121) zibhalwe ngokunyanisekileyo ekupheleni kwe-README yaseTshayina.
+- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
 
 ## Iilayisensi & iikhredithi
 
-[MIT] ((LICENSE); amalungelo okushicilela emodeli ngawabo abapapashi, jonga ISILUMKISO kunye namaxwebhu / iimodeli.md
+[MIT](../../../LICENSE); izilwini yango zokuphela kakhulu kweni kungakho, amanzi esikhetha nokuphela kweni NOTICE kwesizwe/README.md.
 
 ---
 

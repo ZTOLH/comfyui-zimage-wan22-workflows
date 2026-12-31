@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Ay xeetu liggéey yu ComfyUI yuñ natt ci ordinatër portatif VRAM bu 12 GB: 2 liggéeyu bind-ci-nataal + 3 liggéeyu bind-ci-wideo yu jëfandikoo node core ComfyUI kese - amul pack node yuñ jagleel, yebbi model yi rek ba noppi indi JSON.
+Jëfandikoo na ay jëfekaay yu ComfyUI yu ñu seetlu ci ab laptop bu VRAM 12 GB: 2 jëfekaay yi ñuy wax text-to-image + 3 jëfekaay yii ñuy wax text to video di jëfandikoo lu dul nodus yu am solo ci ComfyUI ⁇ amul benn pakket bu ñu soppi, dalal rekk modil yi te dugal JSON bi.
 
 ## Xët yi ci wàll gi
 
 - 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 10242 ngir ay draft yuy jëfandikoo, ~24 s/image muñ
-- 03/04/05 Wan2.2 TI2V-5B: 720p/20 step ~8 min, 480p/16 step ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Tekstu-lu-video ci defaut; bañ a jàll LoadImage ngir soppi ko ci foto-lu-vide.
-- Dafa bokk ci ay coppite yu ñu mën a dajale, ak ay jamono yu wóor (du xalaat)
+- 02 Z-Image Turbo Fast: direct 10242 ci drafts yi, ~24 s/image bu ñu natt
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+- Téere-si-wideo ci defaut; bañ a jàll LoadImage ngir soppi ko ci foto-si-wit.
+- Dafa bokk ay coppite yu ñu mën a delloo ci modil yi ak ay jamono yu wóor (du xalaat)
 
 ## Jëfandikukat bu mucc
 
 Jëfandikukat:`python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ci ModelScope, mën nañ ko soppi).
-Copileel JSON ci `workflows/`, def ko ci `<ComfyUI>/user/default/workflows/`, refresh UI web bi te ubbi ko ci Workflow → Browse Workflows.
-Ci T2I, soloo rekk ay waxtaan yu am solo; ci T2V, boole kook bayil doxalinug kamera (ni "pan horizontal bu gaaw").
-Ngir soppi foto ci video, tëj Ctrl+B ci LoadImage ci grup "image-to-video" ngir bàyyi ko te nga upload benn frame bu jëkk.
+Coppiteel JSON ci `workflows/` ci `<ComfyUI>/user/default/workflows/`, rafetal UI web bi te ubbi ko ci Workflow → Browse Workflows.
+Ci T2I rekk, defaral ko; ci T2V itam, xamal doxalinug kamera bi (ci misaal "pan horizontal bu gaaw").
+Ngir soppi xët ci video, tëj Ctrl+B ci LoadImage ci mbooleem 'image-to-video' ngir bàyyi ko te upload benn frame bu jëkk bi.
 
 ## Yëfandikukat yi
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB daal ngir mucc yu gaaw/yu néew), 32 GB RAM ñu ngi koy dénk, ~35 GB disk; Windows walla Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB dafay jëfandikoo ci yu gaaw / yu néew-gànnaar), 32 GB RAM ñu ngi koy dénk, ~35 GB disk; Windows walla Linux.
 
 ## Xët yi ci wàll gi
 
-- Ci 720p / 20i tànk, RAM bi gën a dëgër ci VRAM; RAM bu néew mën na tëj màkkaan wi mépp.
-- Jëfandikoo yi mujjul a dox (ni ko 121 xët) ñu ngi ci dëppoo ak li ñu bind ci mujug README bu Siin bi.
+- Ci 720p / 20 yoon, RAM bi gën a dëgër ci VRAM; RAM bu néew mën na xëy màkkaan gépp.
+- Jëfandikoo yi mucc a jëfandikoo (121 xët) ñu ngi ko wone ci mujug README bu Siin bi.
 
 ## Lisans ak cox-cox
 
-[MIT]{\ LICENSE}); ay coppite yu misaal yi ci seen téere, xool ATTENTION ak docs/models.md.
+[MIT](../../../LICENSE); model copyright yi bokk na ci seen ñi koy bind, xool-leen NOTICE ak docs/models.md.
 
 ---
 

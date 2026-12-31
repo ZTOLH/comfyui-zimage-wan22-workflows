@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Z-Image Turbo T2I + Wan2.2 5B T2V
+#  ⁇ ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Wan koleksion blong ComfyUI workflows i mekem on 12 GB VRAM laptop: 2 text-to-image + 3 text-video workflow we oli givim nomo ComfyIU core nodes — no custom node packs, yu save download model mo import JSON.
+ ⁇ no custom node packs, just download the models and import the JSON. This is a collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to video workflows using only ComfyUI core nodes ⁇ no custom Node packs, simply download the models and import theJSON.
 
 ## Feature
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direkt 1024² for composition drafts, ~24 s/image measured
-- Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p /16 steps ~3 min 40 s, 710p + Turbo LoRA ~3min 25 s
-- Text-to-video blong default; unbypass LoadImage blong switchem long imej-to video. Tiled VAE decoding reduces VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+-  ⁇ Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
+-  ⁇ 02 Z-Image Turbo Fast: direct 10242 for composition drafts, ~24 s/image measured
+-  ⁇ 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+-  ⁇ Text-to-video by default; unbypass LoadImage to switch to image-to-Video. Tiled VAE decoding lowers VRAM use
+-  ⁇ Include resumable model download script and real measured timings (not estimates)
 
 ## Start
 
-Models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable) ^ "The 1984-2006 Timeline".
-Kopim JSON files blong `workflows/` long `<ComfyUI>/user/default/workflows/`, refresh i web UI mo mekem i open via Workflow → Browse Workflows.
-For T2I i no save edita positivi; for T2V i mas deskripta mo mobil blong kamera (e.g. 'slow horizontal pan').
-Mo blong save wan iframe, pres Ctrl+B long LoadImage in the 'image-to-video' group for unbypass it and upload a first frame.
+ ⁇ Models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"`
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
+ ⁇ T2I: Just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+ ⁇ For image-to-video, press Ctrl+B on LoadImage in the 'image-to-Video' group to unbypass it and upload a first frame.
 
 ## Requirements
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB i mekem blong save/loem), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ ⁇ ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Not blong
 
-- 720p/20 steps, sistem RAM i stret blong VRAM; nosufficient RAM i save freeze ol masin.
-- Konfigurasi we oli no gat stret (e.g. 121 frames) i dokumentim onwan long fim blong Chinese README.
+-  ⁇ At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+-  ⁇ Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
 
 ## Lisensi mo Credits
 
-[MIT](../../../LICENSE); model copyrights i stap long ol publisher blong hem, mekem notice mo docs/models.md.
+ ⁇ [MIT](../../../LICENSE); copyrights belong to their respective publishers, see NOTICE and docs/models.md.
 
 ---
 

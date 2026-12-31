@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Kollezzjoni ta 'flussi tax-xogħol ComfyUI attwalment ittestjati fuq laptop VRAM ta' 12 GB: 2 flussi tax-xogħol minn test għal immaġni + 3 flussi ta 'xogħol minn test għal vidjo li jużaw biss nodi ewlenin ComfyUI - l-ebda pakketti ta' nodi tad-dwana, tniżżel il-mudelli u timporta l-JSON.
+Il-karżi ta’ workflows ta’ ComfyUI li jkunu jkunu jkunu fuq laptop bil VRAM 12 GB: 2 workflows ta’ testu-imagi + 3 workflows ta’ testu-video, li jkunu jkunu jkunu fil-karżi ta’ nodes ta’ ComfyUI — kif 100 KB, jkunu jkunu jkunu il-modelli u jkunu jkunu il-JSON.
 
 ## Karatteristiċi
 
-- 01 Z-Image Turbo Kwalità: 1024² → moħbija 1.5× → kampjun mill-ġdid → RealESRGAN 4× → 3072², ~57 s/immaġini mkejla
-- 02 Z-Image Turbo Fast: dirett 1024² għall-abbozzi tal-kompożizzjoni, ~24 s/immaġini mkejla
-- 03/04/05 Wan2.2 Vidjows TI2V-5B: 720p/20 passi ~8 min, 480p/16 passi ~3 min 40 s, 720p/6 passi + Turbo LoRA ~3 min 25 s
-- Test-to-video awtomatikament; unbypass LoadImage biex taqleb għal immaġni għal vidjo. Id-dekodifikazzjoni VAE bil-madum inaqqas l-użu tal-VRAM
-- Jinkludi skript tat-tniżżil tal-mudell li jista' jerġa' jibda u ħinijiet reali mkejla (mhux stimi)
+- 01 Z-Imaj Turbo Qualità: 1024² → latenti 1.5× → riproċessa → RealESRGAN 4× → 3072², ~57 s/immagine misurat
+- 02 Z-Imaj Turbo Velok: 1024² dirett li jkunu f’kumposizzjoni, ~24 s/immagine misurat
+- Wan2.2 TI2V-5B video: 720p/20 passi ~8 min, 480p/16 passi ~3 min 40 s, 720p/6 passi + Turbo LoRA ~3 min 25 s
+- T2V b’default; jkunu ġieħa LoadImage biex jikbru f’immagine-2-video. Dikjew VAE jgħidu l-isku tal-VRAM
+- Jinklud l-skript tal-dowġa tal-modelli u l-tiemijiet reali (m’istimata)
 
 ## Bidu malajr
 
-Niżżel il-mudelli: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB minn ModelScope, jerġa' jibda).
-Ikkopja fajls JSON minn `workflows/` f'`<ComfyUI>/user/default/workflows/`, aġġorna l-UI tal-web u tiftaħ permezz Workflow → Browse Workflows.
-Għal T2I biss editja l-pront pożittiv; għal T2V iddeskrivi wkoll il-moviment tal-kamera (eż. 'pan orizzontali bil-mod').
-Għal immaġni għal vidjo, agħfas Ctrl+B fuq LoadImage fil-grupp 'immaġini għal vidjo' biex tneħħiha u ttella' l-ewwel qafas.
+Dowġa modelli: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB minn ModelScope, resumable)
+Kopia il-ħajt JSON minn `workflows/` f’`<ComfyUI>/user/default/workflows/`, rinnova l-interfeżi web u ġieħa b’Workflow → Browse Workflows
+Għal T2I jkunu jedit il-promp positiv; għal T2V jkunu jkunu jikbru l-moviment tal-kamera (m’eksempli: 'pan orizzontali l-ġewwa')
+Għal immagine-2-video, jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu jkunu j
 
 ## Rekwiżiti
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB jaħdem għal fast/low-res), 32 GB RAM rakkomandat, ~ disk 35 GB; Windows jew Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk jekk j
 
 ## Noti
 
-- F'720p / 20 passi sistema RAM hija aktar stretta minn VRAM; RAM insuffiċjenti tista 'tiffriża l-magna kollha.
-- Konfigurazzjonijiet li naqsu milli jaħdmu (eż. 121 frame) huma dokumentati b'mod onest fl-aħħar tar-README Ċiniż.
+- F’720p / 20 step jekk il-ħajt tal-ram hija kċiżi minn il-ram tal-vr; ram kif kien ġewwa jkunu ħajt il-karż.
+- Il-konfigurazzjonijiet li jkunu ħadha (m’eksempli 121 frame) jikbru jkunu ħajt li jkunu f’ħaġġa tal-README tal-Khineż.
 
 ## Il-liċenzja u l-krediti
 
-[MIT](../../../LICENSE); id-drittijiet tal-awtur tal-mudell jappartjenu lill-pubblikaturi rispettivi tagħhom, ara AVVIŻ u docs/models.md.
+[MIT](../../../LICENSE); il-kopirħa tal-model li jgħidu għall-pubblikar jew, jkunu f’NOTICE u docs/models.md.
 
 ---
 

@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Akopọ ti ṣiṣan iṣẹ ComfyUI ni idanwo gangan lori kọǹpútà alágbèéká 12 GB VRAM: 2 ọrọ-si-aworan + 3 ṣiṣanwọle-si-fidio ni lilo awọn apa mojuto ComfyUI nikan - ko si awọn akopọ ipade aṣa, kan ṣe igbasilẹ awọn awoṣe ki o gbe wọle JSON.
+Ẹ̀rẹ̀ ọ̀pọ̀lẹ́ ọ̀pọ̀lẹ́ ọ̀pọ̀lẹ
 
 ## Àwọn Àmì
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image ti wọn
-- 02 Z-Image Turbo Fast: direct 10242 fun awọn akojọpọ akọọlẹ, ~ 24 s / aworan ti a wiwọn
-- 03/04/05 Wan2.2 TI2V-5B fidio: 720p / 20 igbesẹ ~ 8 min, 480p / 16 igbesẹ~ 3 min 40 s, 720p / 6 igbesẹ + Turbo LoRA ~ 3 min 25 s
-- Text-to-video nipa aiyipada; unbypass LoadImage lati yipada si aworan-si-fidio. Tiled VAE decoding dinku lilo VRAM
-- O wa pẹlu resumable awoṣe download iwe afọwọkọ ati gidi wiwọn timings (kii ṣe iṣiro)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
+- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+- Tíkì ààwò tí ẹlẹ̀; ọ̀rì ọ̀rì LoadImage ọ̀rì ẹlẹ̀ ẹ̀rì ẹ̀rì. VAE àwọn àwọn ọ̀rì ọ̀rì ẹ̀rì ẹ̀rì VRAM
+- Àwọn àwọn ẹlẹ̀ ẹ̀rì ẹ̀rì, àwọn àwọn ẹlẹ̀ ẹ̀rì ẹ̀rì (ẹ̀rì ẹ̀rì)
 
 ## Ẹsẹ̀kẹsẹ̀ Yí Iṣẹ́ Dání
 
-Ṣe igbasilẹ awọn awoṣe: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB lati ModelScope, tun bẹrẹ).
-Ṣe àdàkọ àwọn fáìlì JSON láti `workflows/` sínú `<ComfyUI>/user/default/workflows/`, mú ojú-ọ̀nà ìwúlò orí ayélujára tuntun kí o sì ṣí i nípasẹ̀ Ọ̀nà Ìṣiṣẹ́ → Ṣàbẹwò Àwọn Ọ̀nà Iṣẹ́.
-Fun T2I o kan ṣatunkọ awọn rere prompt; fun T2V tun se apejuwe kamẹra išipopada (e.g. 'slow horisontal pan').
-Fun aworan-si fidio, tẹ Ctrl+B lori LoadImage ninu ẹgbẹ 'image-to-video' lati yọkuro rẹ ki o fi fireemu akọkọ sii.
+Download models: ZTP*Z (~35 GB from ModelScope, resumable).
+Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
+For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
 
 ## Àwọn Ohun Tí A Nílò
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB ṣiṣẹ fun iyara / kekere-res), 32 GB Ramu ti a ṣe iṣeduro, ~ 35 GB disk; Windows tabi Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Àwọn àlàyé
 
-- Ni 720p / 20 igbesẹ eto Ramu jẹ tighter ju VRAM; insufficient Ramu le fi gbogbo ẹrọ.
-- Awọn iṣeto ti o kuna lati ṣiṣẹ (fun apẹẹrẹ awọn fireemu 121) ni a ṣe akọsilẹ ni otitọ ni opin README Kannada.
+- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
 
 ## Ètò àti Àǹfààní
 
-[MIT](../../../LICENSE); awọn ẹtọ aṣẹ-lori awoṣe jẹ ti awọn onisewe wọn, wo AKIYESI ati docs/models.md.
+[MIT](../../../LICENSE); àwọn kòmòlú ọ̀rì tí ọ̀pàlẹ̀ ni omo, àwọn àwọn àwọn ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀, ọ̀rì tí ọ̀pàlẹ̀
 
 ---
 
