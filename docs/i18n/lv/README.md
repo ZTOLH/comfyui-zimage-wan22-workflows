@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-ComfyUI darbību komplekts, faktiski pārbaudīts uz 12 GB VRAM laptopa: 2 teksta uz attēlu un 3 teksta uz videokļūdu darbības, izmantojot tikai ComfyUI pamata nodosības — nav nepieciešamās nodosības, tikai lejupielādēt modelus un ievietot JSON.
+ComfyUI darbplūsmu kolekcija, kas faktiski pārbaudīta 12 GB VRAM klēpjdatorā: 2 teksta-attēlu + 3 teksta-video darbplūsmas, izmantojot tikai ComfyUI galvenos mezglus — nav pielāgotu mezglu pakotņu, vienkārši lejupielādējiet modeļus un importējiet JSON.
 
 ## Īpaši
 
-- 01 Z-Image Turbo kvalitāte: 1024² → latens 1,5× → atkāpšana → RealESRGAN 4× → 3072², ~57 s/attēls mērīts
-- 02 Z-Image Turbo ātrāk: tieši 1024² kompozīcijas izveidai, ~24 s/attēls mērīts
-- Wan2.2 TI2V-5B videoklīdas: 720p/20 soļi ~8 min, 480p/16 soļi ~3 min 40 s, 720p/6 soļi + Turbo LoRA ~3 min 25 s
-- Par defaultu ir teksta uz videoklīdu; lai pārslēgtos uz attēlu uz videoklīdu, izmantojiet LoadImage, Tiled VAE dekodēšana samazina VRAM izmantošanu
-- Satur resumējamu modelu lejupielādēšanas skriptu un reālu mērīto laiku (neapmērītus)
+- 01 Z-Image Turbo kvalitāte: 1024² → latentais 1,5× → atkārtots paraugs → RealESRGAN 4× → 3072², izmērīts ~57 s/attēls
+- 02 Z-Image Turbo Fast: tiešais 1024² kompozīcijas melnrakstiem, mērīts ~24 s/attēls
+- 03/04/05 Wan2.2 TI2V-5B video: 720p/20 soļi ~8 min, 480p/16 soļi ~3 min 40 s, 720p/6 soļi + Turbo LoRA ~3 min 25 s
+- Teksts uz video pēc noklusējuma; atceliet LoadImage apiešanu, lai pārslēgtos uz attēlu uz video. Flīžu VAE dekodēšana samazina VRAM izmantošanu
+- Ietver atsākta modeļa lejupielādes skriptu un reālos izmērītos laikus (nevis aprēķinus)
 
 ## Spiediet ātri
 
-Modelu lejupielādēšana: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB no ModelScope, resumējama)
-Kopijuojiet JSON failus no `workflows/` uz `<ComfyUI>/user/default/workflows/`, atjauniniet mājas lapu un atvēriet caur Workflow → Iepriekšējie darbi
-T2I gadījumā tikai labi pārveidojiet pozitīvo apstiprinājumu; T2V gadījumā arī aprakstiet kameru kustību (piemēram, 'lēni horizontāla pārvietojums')
-Videoklīdas veidošanai, spiediet Ctrl+B LoadImage grūtībās "attēlu uz videoklīdu" grupā, lai to izslēgtu un augšupielādētu pirmo kadrus
+Lejupielādēt modeļus: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB no ModelScope, atsākt).
+Kopējiet JSON failus no `workflows/` uz `<ComfyUI>/user/default/workflows/`, atsvaidziniet tīmekļa lietotāja saskarni un atveriet, izmantojot darbplūsmu → Pārlūkot darbplūsmas.
+T2I vienkārši rediģējiet pozitīvo uzvedni; attiecībā uz T2V aprakstiet arī kameras kustību (piemēram, “lēna horizontālā panoramēšana”).
+Pārveidojot attēlu uz video, nospiediet taustiņu Ctrl+B uz LoadImage grupā “attēls-video”, lai to atceltu un augšupielādētu pirmo kadru.
 
 ## Prasības
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB darbojas ātri un ar zemāku rezolūciju), 32 GB RAM ieteicams, ~35 GB diska; Windows vai Linux
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB darbojas ātrai/zemai izšķirtspējai), ieteicama 32 GB RAM, ~35 GB disks; Windows vai Linux.
 
 ## Piezīmes
 
-- 720p / 20 soļi sistēmas RAM ir apsārtināts par VRAM; nepietiekama RAM var apgriezt visu mašīnu
-- Nokļūtās konfigurācijas (piemēram, 121 kadrus) tiek pateiktas pārāk taisnīgi Ķīniešu README beigās
+- Ar 720p / 20 soļiem sistēmas RAM ir mazāka nekā VRAM; nepietiekama RAM var iesaldēt visu mašīnu.
+- Konfigurācijas, kuras neizdevās palaist (piemēram, 121 kadrs), tiek godīgi dokumentētas ķīniešu valodas README beigās.
 
 ## Licences & Kredīti
 
-[MIT](../../../LICENSE); modelu autorties piederības tās atbilstošajiem izdāvējiem, skatīt NOTICE un docs/models.md.
+[MIT](../../../LICENSE); modeļu autortiesības pieder to attiecīgajiem izdevējiem, skatiet PAZIŅOJUMS un docs/models.md.
 
 ---
 

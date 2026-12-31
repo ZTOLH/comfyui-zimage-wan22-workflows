@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Kompliku i ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Një kolekcione i komplikave të ComfyUI që janë testuar në një laptop me 12 GB VRAM: 2 komplikat e tekstit për imazh dhe 3 komplikat e tekstit për video, duke përdorur vetëm node-t e kompletit të ComfyUI – pa paketat e personale, vetëm duhet të shto modelin dhe të importoni JSON.
+Një koleksion i flukseve të punës ComfyUI të testuara në të vërtetë në një laptop VRAM 12 GB: 2 flukse pune tekst-në-imazh + 3 flukse pune tekst-në-video duke përdorur vetëm nyjet kryesore ComfyUI — pa paketa nyje të personalizuara, thjesht shkarkoni modelet dhe importoni JSON.
 
 ## Karakteristikat
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Cilësia: 1024² → latente 1,5× → rimostrim → RealESRGAN 4× → 3072², ~57 s/imazh i matur
+- 02 Z-Image Turbo Fast: direkt 1024² për draftet e kompozimeve, ~24 s/imazh i matur
+- 03/04/05 Videot Wan2.2 TI2V-5B: 720p/20 hapa ~8 min, 480p/16 hapa ~3 min 40 s, 720p/6 hapa + Turbo LoRA ~3 min 25 s
+- Tekst-në-video si parazgjedhje; anashkaloni LoadImage për të kaluar në imazh-në-video. Dekodimi me pllaka VAE ul përdorimin e VRAM
+- Përfshin skriptin e shkarkimit të modelit që mund të rifillohet dhe oraret e matura reale (jo vlerësime)
 
 ## Filloni shpejt
 
-Download models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+Shkarkoni modelet: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB nga ModelScope, i rifillueshëm).
+Kopjoni skedarët JSON nga `workflows/` në `<ComfyUI>/user/default/workflows/`, rifreskoni ndërfaqen e uebit dhe hapeni përmes Workflow → Browse Workflows.
+Për T2I thjesht modifikoni promptin pozitiv; për T2V përshkruani gjithashtu lëvizjen e kamerës (p.sh. 'panish i ngadalshëm horizontal').
+Për "imazh në video", shtypni Ctrl+B në LoadImage në grupin "imazh në video" për ta anashkaluar atë dhe për të ngarkuar kornizën e parë.
 
 ## Kërkesat
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB funksionon për shpejtësi/rezolucion të ulët), rekomandohet 32 ​​GB RAM, disk ~ 35 GB; Windows ose Linux.
 
 ## Notat
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- Në 720p / 20 hapa RAM-i i sistemit është më i ngushtë se VRAM; RAM i pamjaftueshëm mund të ngrijë të gjithë makinën.
+- Konfigurimet që nuk u ekzekutuan (p.sh. 121 korniza) dokumentohen me ndershmëri në fund të README kineze.
 
 ## Licenca & Kredite
 
-[MIT](../../../LICENSE); copyrightet e modelit janë të përgjithshëm të njëjtit shkrimtar, shih NOTICE dhe docs/models.md.
+[MIT](../../../LICENSE); Të drejtat e autorit të modelit u përkasin botuesve të tyre përkatës, shihni NJOFTIM dhe docs/models.md.
 
 ---
 

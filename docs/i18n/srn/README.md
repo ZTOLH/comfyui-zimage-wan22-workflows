@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-#  ⁇ ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# Z-Image Turbo T2I + Wan2.2 5B T2V
 
- ⁇ no custom node packs, just download the models and import the JSON. This is a collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to video workflows using only ComfyUI core nodes ⁇ no custom Node packs, simply download the models and import theJSON.
+A de wan bun eksempre fu a 12-bit-format di e gebroiki na ini Windows, ma den no ben abi so furu kopi fu en leki na ini Linux.
 
 ## Feiti
 
--  ⁇ Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
--  ⁇ 02 Z-Image Turbo Fast: direct 10242 for composition drafts, ~24 s/image measured
--  ⁇ 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
--  ⁇ Text-to-video by default; unbypass LoadImage to switch to image-to-Video. Tiled VAE decoding lowers VRAM use
--  ⁇ Include resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
+- 02 Z-Image Turbo Fast: direkti 1024² fu komposisyongi, ~24 s/imaji
+- Wan2.2 TI2V-5B video: 720p/20 stap ~8 min, 480p /16 stap ~3 min 40 s, 710p + Turbo LoRA ~3min 25 s
+- Skrift-na-video leki deki-ati; no luku LoadImage fu go na bildu-na video. Tegel VAE dekodering e meki a VRAM-ufuso du moro sani
+- E teki na ini a skript fu den download-model di kan kon baka èn deki-ati taki dati no e meki wan estimation.
 
 ## Start
 
- ⁇ Models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"`
- ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🏼 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
- ⁇ T2I: Just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
- ⁇ For image-to-video, press Ctrl+B on LoadImage in the 'image-to-Video' group to unbypass it and upload a first frame.
+Download deki-ati: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB fu ModelScope, kon na fesi).
+Kopi JSON-files fu `workflows/` na `<ComfyUI>/user/default/workflows/`, meki a web UI frisi èn luku den nanga Workflow → Browse Workflows.
+Na ini a T2I-versie, den e kenki sosrefi na a pozitief-prompt; na ini a 2V-versii den e taki tu fu kamerabeweging (b.w. 'slow horizontal pan').
+Fu wan ima-na-video, poti Ctrl+B na LoadImage in the 'image-to-video' group fu meki a no de moro nanga en èn fu tyari a fosi foto go.
 
 ## Reki
 
- ⁇ ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB e wroko gi bigi/low-res), 32 GB RAM rekomendë, ~35 GB disk; Windows noso Linux.
 
 ## Noti
 
--  ⁇ At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
--  ⁇ Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- Na 720p / 20 stapi a RAM fu a sistimi de moro tranga leki VRAM; wan no-sufi RAM kan meki taki a heri masin froisi.
+- Konfigurasi di no ben man go (e.g. 121 frames) de dokumenti na a fesi fu a Chinesisch README.
 
 ## Lisensi & Credits
 
- ⁇ [MIT](../../../LICENSE); copyrights belong to their respective publishers, see NOTICE and docs/models.md.
+[MIT](../../../LICENSE); a kopiwrit fu den waktiman de na ini den respektive editeur, si NOTICE nanga docs/models.md.
 
 ---
 

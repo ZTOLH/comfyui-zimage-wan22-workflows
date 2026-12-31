@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Una colleccion de workflows ComfyUI testats sus un laptop VRAM de 12 GB: 2 text-to-image + 3 text-to video workflows utilizant sonque los nòdes centralas de ComfyUI ⁇ pas de paquets de nòde personalizats, basta descargar los modèls e importar lo JSON.
+Una colleccion de fluxes de trabalh ComfyUI testats sus un ordinator portable de 12 Go VRAM: 2 fluxes de trabalh tèxte-a-imatge + 3 tèxte-a-vidèo en utilizant sonque de nœuds de còr ComfyUI — pas de paquets de nœuds personalizats, basta de telecargar los modèls e d'importar lo JSON.
 
 ## Caracteristicas
 
-- 01 Z-Image Turbo Qualitat: 10242 → latent 1.5× → resamplar → RealESRGAN 4× → 30722, ~57 s/imatge mesurat
-- 02 Z-Image Turbo Fast: dirècte 10242 per los esbòces de composicion, ~24 s/imatge mesurat
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/imatge mesurat
+- 02 Z-Image Turbo Fast: 10242 dirècte pels borrolhons de composicion, ~24 s/imatge mesurat
 - 03/04/05 Wan2.2 TI2V-5B vidèos: 720p/20 pas ~8 min, 480p/16 pas ~3 min 40 s, 720p/6 pas + Turbo LoRA ~3 min 25 s
-- Text-to-video per defaut; unbypass LoadImage per cambiar a imagen-a-vidèo. Tiled VAE decoding redusís l'usatge de VRAM
-- Inclutz lo script de telecargament del modèl que se pòt reünir e los temps mesurats reals (pas d'estimatas)
+- Tèxte-vidèo per defaut; descontornar LoadImage per passar a imatge-a-vidèo. Lo decodatge VAE de mosaïc redusís l'utilizacion de VRAM
+- Inclutz l'escript de telecargament de modèl reprenable e los moments mesurats reals (pas d'estimacions)
 
 ## Començament rapid
 
-Descargar los modèls: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB de ModelScope, resumable).
-Copiar los fichièrs JSON de `workflows/` dins `<ComfyUI>/user/default/workflows/`, refrescar l'interfàcia web e dobrir via Workflow → Browse Workflows.
-Per T2I basta de modificar lo prompt positiu; per T2V descriu tanben lo movement de la camèra (per exemple "panèl lent orizontal").
-Per l'imatge en video, pressionatz Ctrl+B sus LoadImage dins lo grop 'image-to-video' per lo desviar e cargar un primièr quadre.
+Modèls de telecargament: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 Go dempuèi ModelScope, reprenable).
+Copiatz los fichièrs JSON de `workflows/` dins `<ComfyUI>/user/default/workflows/`, actualizatz l'IU web e dobrissètz via Flux de trabalh → Navigar pels fluxes de trabalh.
+Per T2I sufís de modificar l'invitacion positiva; per T2V descrivètz tanben lo movement de la camèra (p. ex. 'panorama orizontala lenta').
+Per imatge-a-vidèo, quichatz Ctrl+B sus LoadImage dins lo grop 'imatge-a-vidèo' per lo descontornar e mandar un primièr imatge.
 
 ## Requèstas
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB fonciona per rapid/bassa resolucion), 32 GB RAM recomandat, ~35 GB disc; Windows o Linux.
+ComfyUI 0.34.0+, 12 Go de VRAM (8 Go fonciona per la resolucion rapida/bassa), 32 Go de RAM recomandat, ~35 Go de disc; Windows o Linux.
 
 ## Notas
 
-- A 720p / 20 passes, la RAM del sistèma es mai fòrta que la VRAM; una RAM insufisenta pòt blocar tota la maquina.
-- Las configuracions que capitèron pas de foncionar (per exemple 121 fotogramas) son documentadas a la fin del README chinés.
+- A 720p / 20 pas la RAM del sistèma es mai estrecha que la VRAM; una RAM insufisenta pòt gelar tota la maquina.
+- Las configuracions que capitèron pas d'executar (per exemple 121 imatges) son documentadas onèstament a la fin del README chinés.
 
 ## Licéncia e credits
 
-[MIT](../../../LICENSE); los dreches d'autor dels modèls apartenon als editorials respectius, veire NOTICE e docs/models.md.
+[MIT](../../../LICENSE); los dreches d'autor del modèl apartenon a lors editors respectius, veire NOTICE e docs/models.md.
 
 ---
 

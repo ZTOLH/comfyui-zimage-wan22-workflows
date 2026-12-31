@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Suite de workflows de ComfyUI · Z-Image Turbo T2I + Wan2.2 5B T2V
+# Suite de flux de treball ComfyUI · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Una col·lecció de workflows de ComfyUI realment provats en un laptop amb 12 GB de VRAM: 2 workflows de text a imatge + 3 workflows de text a vídeo, utilitzant només nodes bàsics de ComfyUI — sense paquets de nodes personalitzats, només descarregar els models i importar els JSON
+Una col·lecció de fluxos de treball ComfyUI provats en un ordinador portàtil VRAM de 12 GB: 2 fluxos de treball de text a imatge + 3 de text a vídeo utilitzant només nodes bàsics de ComfyUI; no hi ha paquets de nodes personalitzats, només cal que baixeu els models i importeu el JSON.
 
 ## Característiques
 
-- 01 Qualitat Turbo Z-Image: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/imatge mesurat
-- 02 Z-Image Turbo Ràpid: directe 1024² per a bosques de composició, ~24 s/imatge mesurat
-- Videos Wan2.2 TI2V-5B: 720p/20 passos ~8 min, 480p/16 passos ~3 min 40 s, 720p/6 passos + Turbo LoRA ~3 min 25 s
-- Per defecte text a vídeo; desactiva LoadImage per passar a imatge a vídeo. Decodificació VAE en quadres redueix l'ús de VRAM
-- Inclou un script de descàrrega de model reparable i temps mesurats realment (no estimacions)
+- 01 Qualitat Turbo d'Imatge Z: 1024² → 1,5× latent → torna a mostrejar → RealESRGAN 4× → 3072², ~57 s/imatge mesurada
+- 02 Z-Image Turbo Fast: directe 1024² per a esborranys de composició, ~24 s/imatge mesurats
+- 03/04/05 Vídeos Wan2.2 TI2V-5B: 720p/20 passos ~8 min, 480p/16 passos ~3 min 40 s, 720p/6 passos + Turbo LoRA ~3 min 25 s
+- Text a vídeo per defecte; anul·leu LoadImage per canviar a imatge a vídeo. La descodificació VAE enrajolat redueix l'ús de VRAM
+- Inclou un script de descàrrega de models reprèn i temps reals mesurats (no estimacions)
 
 ## Un començament ràpid
 
-Descarregar models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB des del ModelScope, reparable)
-Copiar els fitxers JSON de `workflows/` a `<ComfyUI>/user/default/workflows/`, actualitzar l'interfície web i obrir via Workflow → Browse Workflows
-Per T2I només edita la prompt positiu; per T2V també descriu el moviment de càmera (per exemple: 'pan horitzontal lent')
-Per imatge a vídeo, prem Ctrl+B al LoadImage dins el grup 'imatge a vídeo' per desactivar-lo i carregar la primera imatge
+Descarregar models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB de ModelScope, reprèn).
+Copieu fitxers JSON de `workflows/` a `<ComfyUI>/user/default/workflows/`, actualitzeu la interfície d'usuari web i obriu-los mitjançant Flux de treball → Explora els fluxos de treball.
+Per a T2I, només cal editar el missatge positiu; per a T2V també descriu el moviment de la càmera (per exemple, "panorama horitzontal lenta").
+Per a la imatge a vídeo, premeu Ctrl+B a LoadImage al grup "imatge a vídeo" per desviar-lo i carregar un primer fotograma.
 
 ## Requisits
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB funciona per a ràpids/baix resolució), 32 GB RAM recomanat, ~35 GB disc; Windows o Linux
+ComfyUI 0.34.0+, 12 GB de VRAM (8 GB funciona per a ràpida/baixa resolució), 32 GB de RAM recomanada, ~35 GB de disc; Windows o Linux.
 
 ## Notes
 
-- A 720p / 20 passos la memòria RAM és més estreta que la VRAM; una RAM insuficient pot fer que l'equip es bloqueje
-- Configuracions que no han pogut executar (per exemple, 121 marques) són documentades de manera honesta al final del README en xinès
+- A 720p / 20 passos, la memòria RAM del sistema és més ajustada que la VRAM; una memòria RAM insuficient pot congelar tota la màquina.
+- Les configuracions que no s'han pogut executar (per exemple, 121 fotogrames) es documenten honestament al final del README xinès.
 
 ## Licència i crèdits
 
-[MIT](../../../LICENSE); els drets d'autor del model pertanyen a els seus editors respectius, veure NOTICE i docs/models.md.
+[MIT](../../../LICENSE); els drets d'autor dels models pertanyen als seus respectius editors, vegeu AVIS i docs/models.md.
 
 ---
 
