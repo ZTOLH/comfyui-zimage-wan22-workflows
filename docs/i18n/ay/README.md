@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# Z-Image Turbo T2I + Wan2.2 5B T2V
+# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Una colección de flujos de trabajo ComfyUI probados en un portátil con 12 GB VRAM: 2 texto-a imagen + 3 texto-al vídeo workflows usando solamente nodos centrales de ComfyIU — sin paquetes personalizados, solo descargar los modelos e importar el JSON.
+ComfyUI mä 12 GB VRAM laptopan yant'at wakichäwinaka: 2 texto-imagen + 3 texto-vídeo wakichäwinakax ComfyUI core nodes ukakiw apnaqata ⁇ janiw kuna pachanakas utjkiti, modelo ukanak apaqaña ukat JSON ukamp apkataña.
 
 ## Características
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: Directo 1024² composición borrador, ~24 s/imagen medida
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 pasos ~8 min, 480p /16 pasos ~3 min 40 s, 710p + Turbo LoRA ~3min 25 s
-- Texto-ukaw video-wa default; unbypass LoadImage ukaw imaging-to-video. Tiled VAE decoding reduce VRAM use
-- Aka script-ax mä modelo de descarga reanudable ukat tiempos reales medidos (no estimados)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/imagen medida
+- 02 Z-Image Turbo Fast: direct 10242 wakichäwinakataki, ~ 24 s/imagen ukch'ukiyañataki
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 pasos ~8 min, 480p/16 pasos ~3 min 40 s, 720p/6 pasos + Turbo LoRA ~3 min 25 s
+- Text-to-video by default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding VRAM apnaqäwix juk'aqtawayi
+- Jisk'a t'aqanaka (jisk'a k'añaskunaka)
 
 ## Inicio Rápido
 
-T'aqhesiwi: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ModelScope-t'ax, resumable).
-Copia JSON archivos `workflows/` ukatakx `<ComfyUI>/user/default/workflows/`, refresca la interfaz web y abre vía Workflow → Browse Workflows.
-T2I-rjam, edit'añäni aka positivo; T2V-rjama, describiriñäni uka cámaran ch'amachañ (e.g. 'slow horizontal pan').
-Imaguïr video-rjam sarañ xawqhantï, t'aqe Ctrl+B LoadImage ukaw 'imaguir video-ra' urut satäki ukax jan sarañataki ukat mä primera fotograma jaktäwinak arunak apsuñataki.
+Modelos de descarga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ModelScope, mayamp apkatata).
+JSON archivos `workflows/` uksat `<ComfyUI>/user/default/workflows/` ukar copiañani, web UI ukx machaqapt'ayani ukat Workflow → Browse Workflows ukan jist'ararakini.
+T2I ukatakix askiw uka mayt'äwix mayjt'ayatañapa; T2V ukatakisti cámara ukan sarnaqawipax uñachayatarakiwa (jicha: 'pan horizontal lento').
+Jist'aña jamuqata video ukaru, Ctrl+B ukampi ch'amancht'ama LoadImage ukanxa 'imagen a vídeo' uka tama ukatx janiw nayrïr fotot apkatayaskiti.
 
 ## Requerimientos
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB ukats jan walt'äwinakx), 32 GB RAM, ~35 GB disco; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ukax jank'ak / jisk'a resolución ukatak irnaqi), 32 GB RAM iwxt'atawa, ~ 35 GB disk; Windows jan ukax Linux.
 
 ## Nota
 
-- 720p / 20 pasos ukaruw RAM sistemax VRAM-arjam sarxi; RAM insuficiente ukax mä computadora kollunw ch'amachawayi.
-- Configuraciones ukax janiwa ch'amachäwir purkiti (e.g. 121 frames) ukatw mä documento chinu README-nx uñt'ayiri.
+- 720p / 20 step uksanx RAM ukax VRAM uksat sipanx juk'amp ch'ullqhiwa; jan phuqhat RAM ukax taqpach maquinaruw katjañ atispa.
+- Jani wali suma wakichatanaka (p. ej. 121 fotogramas) China markanxa README ukana tukuyanxa qhanpach qillqt'atawa.
 
 ## Licencia & Créditos
 
-[MIT](../../../LICENSE); modelo copyrights jach'a editores, wakt'i NOTICE y docs/models.md
+[MIT](../../../LICENSE); modelo copyright ukanakax editores jupanakankarakiwa, NOTICE ukat docs/models.md uñxatt'ama.
 
 ---
 
