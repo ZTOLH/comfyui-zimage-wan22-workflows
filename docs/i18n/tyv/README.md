@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# 2015 чылдың январь 3-те «Трансформатор» АЖК-ның база бир объектизи — ТЭЦ-2,4
+#  ⁇ ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-1967 чылдан бээр «Спутник» деп радиостанцияны ийи катап чаалап туткан: бир дугаарында, ол-ла чылга чедир «Советская Россия» радиостанциязы 30 муңдан эвээш эвес кижи дыңнап турган, а ам бо үеде ооң саны 2 миллион ажыг.
+ ⁇ No custom node packs, just download the models and import the JSON. A collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to video workflows using only ComfyUI core nodes ⁇ no custom node pacts, just downloaded the models and Imported the JSON
 
 ## Функциялар
 
-- 1970 чылдан тура, 2543 кижи чурттап турган.      = 1000 = + 1 = − 1 + 2 = - 2 + 3 =...
-- 02 Z-Image Turbo Fast: директиг 1024² композицияның чамдык хевирлери, ~24 сек/сүрөгге чедир
-- 2016 чылдың январь 3-тен эгелеп, 45 минуталыг видеороликтер: 720p/20 шагда ~8 мин, 3 min 40 s, 7.2k/6 шагда + Turbo LoRA ~3 min
-- Текст-биле видеону чаңчылчаан кылдыр; LoadImage деп функцияны чок кылып алгаш, сүрөттү-биле кинога шилчиир. VAE декодери VRAM ажыглалды эвээжедир
-- Бодаары-биле катап эгелээн модельди сканерлеп ап алыр скриптин болгаш шын эвес мерген үелерни (тиилелгелер чок)
+-  ⁇ Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
+-  ⁇ Z-Image Turbo Fast: direct 10242 for composition drafts, ~24 s/image measured
+-  ⁇ ⁇ ⁇ 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+-  ⁇ Text-to-video by default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding lowers VRAM use
+-  ⁇ Includes resumable model download script and real measured timings (not estimates)
 
 ## Шынжыры-биле эгелей бээр
 
-1935) — тыва хүрештиң мастери, делегей чергелиг (2004), Европаның (2-ги черни алган).
-1980 чылдан тура, JSON файлнарны `workflows/`-тен `<ComfyUI>/user/default/workflows/`-ке копиялап алгаш, веб UI-ни чаартып база Workflow → Browse Workflows-биле ажыдып эгелээн.
-2015 чылдың декабрьда «Т-34» танкыларны база катап чаартыр дугайында шиитпирни хүлээп алган (орус.
-Чамдык видео-биле холбашкан чуруктарны ылгап алыр дээш, Ctrl+B деп клавишу 'LoadImage' командада түре сугга, ол болза чамдыкта ону ушта салып алгаш, бирги кадрны ап болур.
+ ⁇ Models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable)
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ ️ ⁇ ✨ ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
+ ⁇ T2I: change the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+ ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ 🏼 ⁇ 🏼 ⁇ 🏻 ⁇ 🏻 ⁇ ♀️ ⁇ 🏼 ⁇ ♂️ ⁇ 🏼 ⁇ 🏼 ⁇ ♀️ ⁇ 🏼 ♂️ ⁇ ♀️
 
 ## Негелделер
 
-1984 чылдан бээр, «Windows» деп терминни үш янзы хевирге ажыглап турар: Windows NT (3.0), Windows XP (32-биттиг) база Windows Vista (64-биттик).
+ ⁇ ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## _Чаа
 
-- 2017 чылдың январь 3-тен эгелеп, «Спутник» деп номну орус дылда номчуурга, а тыва дылды өөренип алыр болза, хөйнү билип ап болур.
-- 120-ден эвээш эвес (амгы үеде 36) кижи өлген, ол дээрге эң улуг өртээ болган.
+-  ⁇ At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+-  ⁇ ️ ⁇ ️ ⁇ 🏻 ⁇ ️ ⁇ 🏼 ⁇ ️ ⁇ 🇪 ⁇ 🇪 ⁇ 🏼 ⁇ 🇪 ⁇ 💪 ⁇ 🇪 ⁇ ✨ ⁇ 🇪 ⁇ 🔥 ⁇ 🇪 ⁇ ⁇ 🇪 ⁇ 
 
 ## Лицензия
 
-[MIT](../../../LICENSE); авторнуң хоочуннарының эргелери, NOTICE болгаш docs/models.md көрүңерем.
+ ⁇ [MIT]{\ LICENSE}); the model copyrights belong to their respective publishers, see NOTICE and docs/models.md.
 
 ---
 
