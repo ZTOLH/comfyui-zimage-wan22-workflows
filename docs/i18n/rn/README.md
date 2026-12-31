@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Igikoresho co gukora comfyUI carageragejwe ku mudasobwa y'ubuhinga bwa none ya VRAM iriho GB 12: 2 igicapo c'igishusho+ 3 igicapo ca videwo gikoresha gusa utugozi nyamukuru twa ComfyUI ⁇ nta tugozi tw'ugukoresha, kandaho gusa uturorero hanyuma winjize JSON.
+Urukurikirane rw'ibikorwa vya ComfyUI vyasuzumwe ku mudasobwa ngendanwa ya 12 GB VRAM: 2 text-to-image + 3 text-to video workflows bakoresha gusa ComfyUI core nodes ⁇ no custom node packs, just download the models and import the JSON.
 
 ## Ibimenyetso
 
 - 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
-- 02 Z-Image Turbo Fast: Direct 10242 for composition drafts, ~ 24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B Videos: 720p/20 intambwe ~8 min, 480p/16 intambwe ~3 min 40 s, 720p/6 intambwe + Turbo LoRA ~3 min 25 s
-- Text-to-video nk'uko bisanzwe; nuvuge LoadImage kugira uce uhindura image-to-videwo.
-- Harimwo inyandiko y'ukurungikaho imodero ishobora gusubira gusubirwamwo be n'ibihe vy'ukuri vyagereranywa (ntibarihinyuza)
+- 02 Z-Image Turbo Fast: direct 10242 ku mashusho y'igiteramo, ~ 24 s/ishusho iharurwa
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 intambwe ~8 min, 480p/16 intambwe ~3 min 40 s, 720p/6 intambwe + Turbo LoRA ~3 min 25 s
+- Text-to-video by default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding reduces VRAM use
+- Harimwo urutonde rw'ibikoresho vyasubirwamwo hamwe n'ibihe vy'ukuri vyapimishijwe (atari ibiharuro)
 
 ## Gutangura ningoga
 
-Uburyo bwo gupima: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ya ModelScope, ishobora gusubirwamwo).
-Koperera dosiye za JSON kuva kuri `workflows/` ukazihindura muri `<ComfyUI>/user/default/workflows/`, usubire kuvugurura interineti y'urubuga ukoresheje Workflow → Browse Workflows.
-Ku bijanye na T2I, ni ugusohora gusa icandikano c'amajambo y'indirimbo; ku vyerekeye T2V, ni uguserura n'ukuntu kamera iriko iragenda (nk'akarorero, "ikibanza giteganye cifashe neza").
-Kugira ngo ubone ishusho igana kuri videwo, kanda Ctrl+B ku gitigiri c'amashusho mu mugwi 'Ifoto igana kuri video' kugira uvyirengagize maze utume haboneka ishusho ya mbere.
+Gukuraho imiterere: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB kuva ModelScope, resumable).
+Gukura JSON muri `workflows/` ukayishira muri `<ComfyUI>/user/default/workflows/`, wongere usubiremwo urubuga rwa interineti hanyuma wugurure ukoresheje Workflow → Browse Workflows.
+Mu gihe T2I gusa uhindure igisabwa ciza; mu gihe T2V kandi bisigura ingendo ya camera (nk'akarorero 'canke pan horizontal).
+Kugira uhindure ifoto n'isanamu, fyonda Ctrl+B kuri LoadImage mu mugwi 'image-to-video' kugira uvyisubireho maze urungike agace ka mbere.
 
 ## Ibisabwa
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB ikora ku buryo bwihuse/butagira ubushobozi bwo kwiyumvira), 32 GB RAM iriko iragirwa, 35 GB disk; Windows canke Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ikora mu buryo bwihuse/buto), 32 GB RAM irasabwa, ~35 GB disk; Windows canke Linux.
 
 ## Amanota
 
-- Ku ntambwe 720p / 20, RAM irarushiriza gukomera kuruta VRAM; iyo RAM idakenewe irashobora gutuma imashini yose ihinduka umwakagara.
-- Amategeko ataboneka (nk'akarorero, amakaramu 121) arashigikirwa neza mu mpera y'igitabu ca README c'Ubushinwa.
+- Mu masaha 720p / 20 intambwe sisitemu ya RAM irakomeye kuruta VRAM; RAM idahagije ishobora guhagarika imashini yose.
+- Ama configurations yananiwe gukora (nk'akarorero, ibibanza 121) vyanditse neza ku mpera ya README yo mu Bushinwa.
 
 ## Urutonde rw'ibitabu vy'umutsindo
 
-[MIT](../../../LICENSE); uburenganzira bwo kugena imideli ni ubwa nyene bubikiwe abamenyeshamakuru babo, raba AMAKURU n'ibitabu/imideli.md.
+[MIT](../../../LICENSE); uburenganzira bw'inyanduruko z'ibishushanyo ni ubw'abasohozi babwo, raba INYANDURU na docs/models.md.
 
 ---
 
