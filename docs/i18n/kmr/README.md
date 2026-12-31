@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Bê 100% di wekî ComfyUI workflows bê 100% di wekî di wê hêlê di 12 GB VRAM laptop: 2 text-to-image + 3 text-to-video workflows bê 100% di wekî ComfyUI core nodes — bê 100% di wê hêlê, bê 100% di wê hêlê, bê 100% di wê hêlê.
+Komek ji workflows ComfyUI bi rastî li ser laptop VRAM 12 GB ceribandin: 2 text-to-image + 3 text-to video workflows bikaranîna tenê ComfyUI core nodes ⁇ no pakêtên node takekesî, bi tenê download modelên û derhanîn JSON.
 
 ## Taybetî
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5 × → resample → RealESRGAN 4 × → 30722, ~57 s / image pîvandî
+- 02 Z-Image Turbo Fast: rasterast 10242 ji bo pêşniyarên tevgerê, ~ 24 s / image pîvandin
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p / 20 gavan ~ 8 min, 480p / 16 gavan ~ 3 min 40 s, 720p / 6 gavan + Turbo LoRA ~ 3 min 25 s
+- Text-to-video bi default; unbypass LoadImage to switch to image-to-vide. Tiled VAE decoding lowers VRAM use
+- Di nav de resumable model download script û real pîvandin timings (ne texmînên)
 
 ## Destpêkirina Zû
 
-Download models: ZTP*Z (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+Modêlên daxistinê: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ji ModelScope, dikare were nû kirin).
+Pelên JSON ji `workflows/` nav `<ComfyUI>/user/default/workflows/` kopî bikin, web UI nûve bikin û bi rêya Workflow ve vekin → Browse Workflows.
+Ji bo T2I bi tenê ji bo guherandina pozîtîfê; ji bo T2V jî tevgera kamerayê binav bikin (mînak: 'pan horizontal hêdî).
+Ji bo wêne-ji-video, Ctrl + B li ser LoadImage di koma 'image-to-video' de bitikîne da ku ew paşve bikşîne û çarçoveya yekemîn bar bike.
 
 ## Pêdiviyên
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ji bo bilez / kêm-res dixebite), 32 GB RAM tê pêşniyarkirin, ~ 35 GB disk; Windows an Linux.
 
 ## Notên
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- Li 720p / 20 gavên sîstema RAM ji VRAMê zûtir e; RAM ne bes dikare tevahiya makîneyê sar bike.
+- Konfigurasyonên ku bi ser neketin (wek nimûne 121 çarçoveyan) di dawiya README ya Çînî de bi awayekî durustî hatine belgekirin.
 
 ## License & Credits
 
-[MIT](../../../LICENSE); hakêkên model bêzêrîn wekî çalakên wekî pêşkêş, ji bo bêzêrîn bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn, bêzêrîn,
+[MIT](../../../LICENSE); mafên nivîskariya modelê ji weşanxaneyên xwe re ne, bibînin NOTICE û docs/models.md.
 
 ---
 

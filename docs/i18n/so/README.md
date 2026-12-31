@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-A collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to-video workflows using only ComfyUI core nodes — no custom node packs, just download the models and import the JSON.
+Ururinta socodka shaqada ee ComfyUI ayaa dhab ahaantii lagu tijaabiyay laptop 12 GB VRAM ah: 2 qoraal-sawir + 3 qoraal-fiidiyowga oo la adeegsanayo kaliya qanjidhada muhiimka ah ee Comfy UI ⁇ ma jiraan xirmooyin node gaar ah, kaliya soo dejiso moodooyinka iyo soo dhoofso JSON.
 
 ## Muuqaalada
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Tayada: 10242 → qarsoodi ah 1.5 × → resample → RealESRGAN 4 × → 30722, ~ 57 s / image qiyaasay
+- 02 Z-Image Turbo Fast: toos 10242 loogu talagalay qormooyinka isku dhafka, ~ 24 s / muuqaal la cabiray
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p / 20 tallaabooyinka ~ 8 min, 480p / 16 tallaabooyin ~ 3 min 40 s, 720p / 6 tallaabo + Turbo LoRA ~ 3 min 25 s
+- Qoraalka-fiidiyowga sida caadiga ah; unbypass LoadImage si aad ugu bedesho muuqaal-fiidiyoow. VAE decoding waxay yareysaa isticmaalka VRAM
+- Waxaa ku jira qoraalka soo dejinta ee la soo celin karo iyo waqtiyada dhabta ah ee la cabiray (ma aha qiyaaso)
 
 ## Bilowga degdegga ah
 
-Download models: ZTP*Z (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+Soo dejiso moodooyinka: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB laga bilaabo ModelScope, dib loo bilaabi karo).
+Nuqulka faylasha JSON ka `workflows/` galay `<ComfyUI>/user/default/workflows/`, cusboonaysiiso UI web iyo furo via Workflow → Browse Workflows.
+T2I kaliya saxiix farriinta saxda ah; T2V sidoo kale ku tilmaam dhaqdhaqaaqa kamaradda (tusaale ahaan 'slow horizontal pan').
+Sawirka fiidiyowga, riix Ctrl + B on LoadImage kooxda 'sawir-fiidiyoow' si aad uga gudubto oo aad u soo geliso qaabkii ugu horreeyay.
 
 ## Shuruudaha
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB waxay u shaqeysaa xallinta degdegga ah / hooseeya), 32 GB RAM ayaa lagula talinayaa, ~ 35 GB disk; Windows ama Linux.
 
 ## Xogta
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- 720p / 20 tallaabooyinka nidaamka RAM-ka ayaa ka adag VRAM; RAM aan ku filnayn wuxuu barafoobi karaa mashiinka oo dhan.
+- Qaababka aan la socon karin (tusaale ahaan 121 sawir) waxaa si sax ah loogu diiwaangeliyaa dhamaadka README ee Shiinaha.
 
 ## Liisanka & Lacagta
 
-[MIT](../../../LICENSE); kalaan ka mid 3aada u baadka caad, waa dhex xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan ka qor, waa xan
+[MIT](../../../LICENSE); xuquuqda daabacaadda moodalku waxay u taalaa daabacayaasha ay ka soo jeedaan, eeg OGEYSIIS iyo docs/models.md.
 
 ---
 
