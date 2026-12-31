@@ -10,14 +10,14 @@ A mndandanda wa ComfyUI workflows kwenikweni anayesedwa pa 12 GB VRAM laputopu: 
 - 02 Z-Image Turbo Fast: mwachindunji 10242 kwa mapangidwe a zojambula, ~ 24 s / chithunzi choyesedwa
 - 03/04/05 Wan2.2 TI2V-5B mavidiyo: 720p / 20 masitepe ~ 8 mphindi, 480p / 16 masitepe - 3 mphindi 40 masekondi, 720p / 6 masitepe + Turbo LoRA - 3 mphindi 25 masekondi
 - Text-kuti kanema ndi kusakhulupirika; unbypass LoadImage kusinthana kwa fano kuti kanema. tile VAE decoding lowers VRAM ntchito
-- Zikuphatikizapo resumable chitsanzo Download script ndi zenizeni anayeza timings (osati ziwerengero)
+- Kuphatikizapo resumable chitsanzo Download script ndi zenizeni anayeza timings (osati ziwerengero)
 
 ## Yambani Mwamsanga
 
-Koperani zitsanzo: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB kuchokera ModelScope, resumable).
+Tsitsani zitsanzo: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB kuchokera ku ModelScope, yoyambiranso).
 Koperani JSON owona ku `workflows/` mu `<ComfyUI>/user/default/workflows/`, kutsitsimutsa ukonde UI ndi kutsegula kudzera Workflow → Sakatulani Workflows.
-Kwa T2I ingosinthani mawu abwino; kwa T2V fotokozerani kayendedwe ka kamera (mwachitsanzo 'pang'onopang'ono pang'onopang'.
-Pakuti chithunzi-ndi-kanema, akanikizire Ctrl + B pa LoadImage mu 'chithunzi-ndi-Kanema' gulu kuti unbypass izo ndi kukweza woyamba chimango.
+Kwa T2I ingosinthani mawu abwino; kwa T2V fotokozani kayendedwe ka kamera (mwachitsanzo 'pang'onopang'ono pang'onopang ').
+Kuti chithunzi-ndi-kanema, akanikizire Ctrl + B pa LoadImage mu 'chithunzi-ndi-Kanema' gulu kuti unbypass izo ndi kukweza woyamba chimango.
 
 ## Zofunika
 
@@ -30,7 +30,7 @@ ComfyUI 0.34.0+, 12 GB VRAM (8 GB imagwira ntchito mwachangu / otsika-res), 32 G
 
 ## Chilolezo & Zopatsidwa
 
-[MIT](../../../LICENSE); zolembedwazo ndi za ofalitsa awo, onani ZINDIKIZO ndi docs/models.md.
+[MIT](../../../LICENSE); zolembedwazo ndi za ofalitsa awo, onani ZOYENERA ndi docs/models.md.
 
 ---
 

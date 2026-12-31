@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Ko'ã tembiapo aty ComfyUI rehegua ojehecha peteĩ laptop VRAM 12 GB-pe: 2 texto-gui ta'anga + 3 texto-gui video rembiapo oiporúva umi nodo central ComfyUI añónte ⁇ ndaipóri packs de nodo personalizado, emboguejy umi modelo ha eimporta JSON.
+Peteĩ aty ComfyUI rembiapo rehegua ojehecha peteĩ laptop VRAM 12 GB-pe: 2 texto-gui-imagen + 3 texto-gui video tembiapo oiporúva comfyUI core node ⁇ ndaipóri pa'i node personalizado, embojuaje umi modelo ha emporta JSON.
 
 ## Mba'eporã
 
-- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/imagen ojeipapáva
-- 02 Z-Image Turbo Fast: directo 10242 composición rastreros-pe g̃uarã, ~ 24 s/imagen ojeipysóva
-- 03/04/05 Wan2.2 TI2V-5B video: 720p/20 pasos ~8 min, 480p/16 pasos ~3 min 40 s, 720p/6 pasos + Turbo LoRA ~3 min 25 s
-- Jehaipyre ta'angambyrýgui ta'angamýipe; emboyke LoadImage emoambue hag̃ua ta'anga ta'angápe. Decodificación VAE de azulejos omboguejy VRAM jeporu
-- Oguereko script de descarga modelo resumible ha tiempo medido añetéva (ndaha'éi estimación)
+- 01 Z-Image Turbo Kualidad: 10242 → latente 1.5× → reéchantillón → RealESRGAN 4× → 30722, ~57 s/imagen medida
+- 02 Z-Image Turbo Fast: 10242 directa umi jehai ñemohenda rehegua, ~ 24 s/imagen ojehecha
+- 03/04/05 Wan2.2 TI2V-5B video: 720p/20 step ~8 min, 480p/16 step ~3 min 40 s, 720p/6 step + Turbo LoRA ~3 min 25 s
+- Ñe'ẽtekuaa-gui-pe; eho'ỹvo LoadImage-gui emoambue hag̃ua ta'anga-gui-gui-pividio.
+- Oguereko guión de descarga modelo resumible ha tiempo real ojehechava (nda'ipóri estimación)
 
 ## Oñepyrũ pya'e
 
-Ñemboguejy modelo: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ModelScope-gui, ikatu oñembopyahu).
-Embojuaju JSON-kuéra `workflows/` guive `<ComfyUI>/user/default/workflows/`-pe, embohekopyahu ñandutípe ha eikutu Workflow → Browse Workflows rupive.
-T2I-pe g̃uarã embohekopyahu pe ñe'ẽñemi iporãva; T2V-pe avei emombe'u cámara ñemongu'e (techapyrã, "pan horizontal lento").
-Ta'anga-gui ta'angamýire, eñapyru Ctrl+B LoadImage ári 'ta'anga- guive ta'angambyrýpe' emboyke hag̃ua ha embohekopyahu hag̃ua peteĩ ta'ãngamýi ñepyrũ.
+Modelo descarga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ModelScope-gui, ojeipysóva jeývo).
+Ehai kuatiarogue JSON `workflows/`-gui `<ComfyUI>/user/default/workflows/`-pe, emyatyrõ ñanduti pegua ha embohe'a tembiapo rehegua.
+T2I-pe g̃uarã embohape'ỹi va'erã pe pytyvõrã ijojaha'ỹva; T2V-pe gõy avei omyesakã cámara movimiento (por ejemplo, "pañuelo horizontal mbeguekatúva").
+Ta'ãnga-pehecha hag̃ua, emopy'ã Ctrl+B LoadImage-pe 'Ta'ãnga guive ta'ãnga peve' atyme ani hag̃ua reñemomýi ha emboguejy peteĩ kuatiahaipyre.
 
 ## Requisitos
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB omba'apo pya'e ha sa'i), 32 GB RAM oñeha'ãrõva, ~35 GB disco; Windows térã Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB omba'apóva pya'e/pypuku resolución rehe), 32 GB RAM ojeporuva'ekue, ~ 35 GB disco; Windows térã Linux.
 
 ## Ñemohenda:
 
-- 720p / 20 paso-pe RAM sistema imbareteve VRAM-gui; RAM sa'ive ikatu omboty máquina tuichakue.
-- Umi configuración ndoikóiva (techapyrã, 121 cuadros) ojehechauka añetete README chino-pe.
+- 720p / 20 paso sistema RAM ipya'evéva VRAM-gui; RAM nahembiapovéiva ikatu omopirĩ máquina tuichakue.
+- Umi configuración ndojapóiva (por ejemplo, 121 fotograma) oñemombe'u porãve hikuái README chino ipahaitépe.
 
 ## Licencia & Créditos rehegua
 
-[MIT](../../../LICENSE); modelo copyright ha'e umi editor-pe guarã, ehecha NOTICE ha docs/models.md.
+[MIT](../../../LICENSE); umi derecho de autor modelo ha'e imarangatúva, ehecha NOTÍSIA ha doc/models.md.
 
 ---
 

@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-A collection of ComfyUI workflows actually tested on a 12 GB VRAM laptop: 2 text-to-image + 3 text-to-video workflows using only ComfyUI core nodes — no custom node packs, just download the models and import the JSON.
+Nchịkọta nke ComfyUI arụ ọrụ na-anwale n'ezie na laptọọpụ 12 GB VRAM: 2 ederede-ka-onyinyo + 3 ederede-na-video workflows na-eji naanị ComfyUI isi ọnụ ⁇ ọ dịghị omenala node ngwugwu, dị nnọọ ibudata ụdị na mbubata JSON.
 
 ## Ihe Ndị Dị Mkpa
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image tụrụ
+- 02 Z-Image Turbo Fast: kpọmkwem 10242 maka ihe odide drafts, ~ 24 s / image tụrụ
+- 03/04/05 Wan2.2 TI2V-5B vidiyo: 720p / 20 nzọụkwụ ~ 8 min, 480p / 16 nzọụkwụ ~ 3 min 40 s, 720p / 6 nzọụkwụ + Turbo LoRA ~ 3 min 25 s
+- Ederede-na-vidiyo site na ndabara; unbypass LoadImage ka ịgbanwee gaa oyiyi-na-video. Tiled VAE decoding lowers VRAM use
+- Gụnyere resumable nlereanya download edemede na n'ezie tụrụ timings (ọ bụghị atụmatụ)
 
 ## Malite Ngwa ngwa
 
-Download models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+Nbudata ụdị: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB site na ModelScope, resumable).
+Detuo faịlụ JSON site na `workflows/` n'ime `<ComfyUI>/user/default/workflows/`, melite ntanetị weebụ ma mepee site na Workflow → Browse Workflows.
+Maka T2I naanị dezie ihe ngosi dị mma; maka T2V kọwaa mmegharị igwefoto (dịka 'slow horizontal pan').
+Maka foto-na-video, pịa Ctrl+B na LoadImage n'ime 'foto-na-vidiyo' ìgwè iji kpochapụ ya ma bulite etiti mbụ.
 
 ## Ihe Ndị A Chọrọ
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB na-arụ ọrụ maka ngwa ngwa / obere-res), 32 GB RAM na-atụ aro, ~ 35 GB disk; Windows ma ọ bụ Linux.
 
 ## Ihe odide
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- Na 720p / 20 nzọụkwụ usoro RAM bụ tight karịa VRAM; ezughi oke RAM nwere ike ifriizi dum igwe.
+- Nhazi nke na-agba ọsọ (dịka 121 okpokolo agba) ka edere n'eziokwu na njedebe nke Chinese README.
 
 ## Akwụkwọ ikike & Ebe E Si Nweta
 
-[MIT](../../../LICENSE); ọmụma na-echi ya ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọmụma na-echi ya, ọm
+[MIT](../../../LICENSE); ikike nwebisiinka nke ihe nlereanya bụ nke ndị na-ebipụta ha, lee NOTICE na docs/models.md.
 
 ---
 

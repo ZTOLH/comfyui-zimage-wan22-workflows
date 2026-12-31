@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# De stêd hat in oerflak fan 2,5 km² en in befolking fan sa'n 10.000 minsken (31 desimber 2014).
 
-‘n Sameling vaan ComfyUI workflows die daadwerkelik getest is op ‘n 12 GB VRAM laptop: 2 text-to-image + 3 text-to-video workflows met sjelel ComfyUI core nodes – gein custom node pakket, net de modellen downloaden en de JSON importeere.
+De 12e iuwske tekst fan it boek is yn deselde styl skreaun as dy fan 'e 13e-iuwske, mar mei in oare stavering: "De twa keningen" (de beide keningskippen binne net te ûnderskieden) en "De trije keningen".
 
 ## Funksjes
 
-- 01 Z-Image Turbo Kwaliteit: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/beeld gemeten
-- 02 Z-Image Turbo Snel: direk 1024² vir komposisie teken, ~24 s/beeld gemeten
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 stappe ~8 min, 480p/16 stappe ~3 min 40 s, 720p/6 stappe + Turbo LoRA ~3 min 25 s
-- Stikke teks-na-video; unbind LoadImage om na beelde-na-video te wèrden. Tiled VAE decoding neet VRAM gebruk
-- Bevat opslagbare modeldownload script en reële gemeten tijden (nei schattingen)
+- De stêd hat in oerflak fan 10,2 km² en is de haadstêd fan 'e provinsje mei 37.548 ynwenners (2009).
+- 02 Z- Image Turbo Fast: direkt 1024² foar komponintkonsepten, ~24 s/ ôfbylding mjitten
+- 2015 - De Fryske Top 40: 3e op 'e ranglist mei 7.869,- en de Nederlânske Top 50: #2 mei 2.000,-
+- Standert tekst-nei-fideo; omgean LoadImage om te wikseljen nei ôfbylding-nei -fideos. Tegel VAE dekodering fermindert VRAM gebrûk
+- Omfettet it werhelling fan model- ynlaadskript en echte mjitte tiidsferrin (net skattingen)
 
 ## Snelstart
 
-Modelle downloaden: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB vaan ModelScope, opslagbaar)
-Kopieer JSON filen út `workflows/` nei `<ComfyUI>/user/default/workflows/`, verfris de web UI en open via Workflow → Browse Workflows
-Vir T2I bewerke de positieve prompt; vir T2V beskriuwe ook kamera beweging (b. 'slow horizontal pan')
-Vir beelde-na-video, druk Ctrl+B op LoadImage in de 'beelde-na-video' groep om dit te unbind en eet eerste frame op te laden
+De stêd hat likernôch 35.000 ynwenners (2010).
+De stêd is yn de jierren '60 fan de 20e iuw ûntstien as in sintrum foar it ferwurkjen en ferkeapjen fan hout.
+De 2e iuw f.Kr. is in tiidrek yn de skiednis fan it Midden-Easten (de Aldheid).
+Foar ôfbylding-nei-fideo, druk op Ctrl+B op LadenAfbeelding yn de 'ôfbylding nei fideo' groep om it te oerslaan en in earste frame te laden.
 
 ## Fersiken
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB werkt vir snel/laag-res), 32 GB RAM aanbevolen, ~35 GB schijf; Windows of Linux
+De 128 GB-ferzje hat in RAM fan 30 GB, de 64 GB-versie hat 512 MB en de 1 TB-fersje hat 1 GB.
 
 ## Notysje
 
-- Ta 720p / 20 stappe is system RAM strikker dan VRAM; mèt inzèkke RAM kan de heele machine stikken
-- Konfiguratie die nije geheen is (b. 121 frames) is ehrlijk opgenaam op eind vaan de Chinees README
+- Yn 1978 waard de tsjerke ferboud ta in nije tsjerke, dy't yn it jier dêrop al wer sletten waard.
+- De earste fermelding fan it doarp (1276) komt út in akte fan de stêd Ljouwert.
 
 ## Lisinsje en tankbewiis
 
-[MIT](../../../LICENSE); de modelrechtes hie te deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur deur
+[MIT](../../../LICENSE); model copyrights hearre ta har respektivelike útjouwers, sjoch NOTICE en docs/models.md
 
 ---
 
