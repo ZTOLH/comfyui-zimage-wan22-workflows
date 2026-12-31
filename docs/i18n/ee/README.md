@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-ComfyUI dɔwɔdɔ ƒe ƒuƒoƒo aɖe si wodo kpɔ le GB 12 VRAM kɔmpiuta dzi: text-to-image 2 + text-to‐video dɔwɔdɔ 3 siwo zãa ComfyUI core nodewo ko ⁇ custom node packs aɖeke o, ɖeko nàtsɔ woƒe modelawo aƒle va anyigba dzi eye nàtsɔ JSON la akɔ.
+ComfyUI ƒe dɔwɔwɔwo ƒe ƒuƒoƒo si wodze kpɔ le 12 GB VRAM kɔmpiuta dzi: 2 text-to-image + 3 text-to video workflows siwo zãa ComfyUI core nodes ko ⁇ custom node pack aɖeke meli o, download modelwo ko eye nàtsɔ JSON la ayii.
 
 ## Nɔnɔmeawo
 
 - 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image measured
-- 02 Z-Image Turbo Fast: 10242 tẽe ɖe nuŋɔŋlɔ ƒe ɖoɖowo dzi, ~ 24 s/image
+- 02 Z-Image Turbo Fast: direct 10242 na nuŋɔŋlɔwo, ~ 24 s/ nɔnɔmetata si wodze
 - 03/04/05 Wan2.2 TI2V-5B videowo: 720p/20 afɔ ~8 min, 480p/16 afɔ ~3 min 40 s, 720p/6 afɔ + Turbo LoRA ~3 min 25 s
-- Text-to-video tso gɔmedzedzea; nu si nàwɔ be nàtrɔ ɖe LoadImage ŋu atsɔ atrɔ ayi image-to-Video la dzi.
-- Exɔ nusita siwo woate ŋu atrɔ asi le wo ŋu kple ɣeyiɣi si me wometui ŋutɔŋutɔ (meganye akɔnta o)
+- Text-to-video to default; unbypass LoadImage to switch to image-to-videocode. Tiled VAE decoding ɖe VRAM zazã dzi kpɔtɔ
+- Eƒo nu tso ale si woate ŋu atrɔ asi le ɖoɖowɔɖi aɖe ŋu la kple ɣeyiɣi si tututu woazã atsɔ adzidzee (menye akɔntabubuwo o)
 
 ## Dze egɔme kaba
 
-Miɖe mɔ̃ siwo dzi nàto: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB tso ModelScope me, woate ŋu atrɔ asi le wo ŋu).
-Wɔ JSON-gbalẽviwo ƒe kɔpi tso `workflows/` me yi `<ComfyUI>/user/default/workflows/` me, tu Internet dzi nyatakakadzraɖoƒea ɖo eye nàʋu wo to Workflow → Browse Workflows dzi.
-Ne èle T2I me la, ɖeko nàtrɔ asi le nuŋɔŋlɔ nyui ŋu; ne èle T3V me la, nàɖe kamela ƒe ʋunyaʋunya hã (le kpɔɖeŋu me "dzigbɔɖui si nɔa anyi vivivi").
-Ne èdi be yeakpɔ video la, te ɖe Ctrl+B dzi le LoadImage me le 'image-to-video' ƒuƒoƒo me ne nàɖe asi le eŋu eye nàda foto gbãtɔ.
+Download models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB tso ModelScope, ate ŋu atrɔ asi le eŋu).
+Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
+Le T2I gome la, trɔ asi le nya si wogblɔ na wò la ŋu ko; le T2V gome la, gblɔ ale si fotoɖemɔ̃a zɔnae hã (le kpɔɖeŋu me, 'mɔa zɔna blewu.').
+Ne èdi be yeaɖe video ɖe foto me la, zi Ctrl+B ɖe LoadImage dzi le 'image-to-video' ƒuƒoƒo si me nèdi be yeagbugbɔe ayii eye nàna woaɖe foto gbãtɔ.
 
 ## Ele be woawɔ nu
 
-ComfyUI 0.34.0+, VRAM 12 GB (8 GB wɔa dɔ ɖe kpekpeme/ɖe dzedzeme ʋĩi dzi), RAM 32 GB, disk si ƒe GB 35 le Windows alo Linux ŋu.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB wɔa dɔ le fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Ŋɔŋlɔwo
 
-- Le 720p / 20 afɔɖoɖoa me la, RAM sesẽ wu VRAM; ne RAM mede ame si o la, ate ŋu ana mɔ̃ bliboa natɔ.
-- Wotsɔ nuŋlɔɖi siwo me nyawo medze edzi o (le kpɔɖeŋu me, wo dometɔ 121 nye esiwo dze le agbalẽa ƒe nuwuwu) ɖo kpe nyateƒe dzi.
+- Le 720p / 20 step me la, RAM si le kɔmpiutaa me nɔa te wu VRAM; ne RAM mesɔ gbɔ o la, ate ŋu ana mɔ̃ bliboa natsi.
+- Woŋlɔ ɖoɖo siwo dzi womete ŋu wɔ dɔ le o (le kpɔɖeŋu me, nɔnɔmetata 121) ɖe Chinatɔwo ƒe agbalẽ si nye README la ƒe nuwuwu.
 
 ## Mɔɖeɖe & Gaɖenɔnɔ
 
-[MIT](../../../LICENSE); woƒe agbalẽnyala siwo le nu siawo ŋlɔm la tɔe nye woƒe kpɔɖeŋu ƒe mɔ̃wo dzi kpɔ DZIŊUÐE kple docs/models.md.
+[MIT](../../../LICENSE); model copyright woe nye wo tɔ, kpɔ NOTICE kple docs/models.md.
 
 ---
 
