@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Tha cruinneachadh de sruth-obrach ComfyUI air an deuchainn a dhèanamh air laptop VRAM 12 GB: 2 text-to-image + 3 text-to -video workflows le bhith a 'cleachdadh dìreach prìomh noidean ComfyUI ⁇ gun pacaidean nod custom, dìreach luchdachadh sìos na modailean agus toirt a-steach an JSON.
+A bìr a’ chuid ComfyUI workflows a’ fàilte gu bheir i gceàrra gu 12 GB VRAM: 2 text-to-image agus 3 text-to-video workflows gu bheir gu bìr a’ chuid ComfyUI core nodes — gu bìr a’ chuid, cuimhneachadh an t-àrd agus cuimhneachadh an t-àrd.
 
 ## Feartan
 
-- 01 Z-Image Turbo Qualität: 10242 → latent 1.5× → ath-sampaill → RealESRGAN 4× → 30722, ~57 s/image measurable
-- 02 Z-Image Turbo Fast: dìreach 10242 airson draghan cumadh, ~ 24 s/image measurable
-- 03/04/05 Wan2.2 TI2V-5B bhideothan: 720p/20 ceumannan ~8 min, 480p/16 ceumannan~3 min 40 s, 720p/6 ceumannan + Turbo LoRA ~3 min 25 s
-- Teacsa gu bhidio le default; cuir às do LoadImage gus gluasad gu dealbh gu bhidio. Tilt VAE decoding a 'lughdachadh cleachdadh VRAM
-- Tha a 'toirt a-steach sgriobt luchdachadh sìos modail ath-chuir agus amannan tomhais fìor (chan e buannachdan)
+- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
+- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
+- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
+- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
+- Includes resumable model download script and real measured timings (not estimates)
 
 ## Tòisich luath
 
-Modalan luchdachadh a-nuas: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB bho ModelScope, ath-chuairteachadh).
-Clàraich faidhlichean JSON bho `workflows/` gu `<ComfyUI>/user/default/workflows/`, ath-nuadhaich an UI lìn agus fosgladh tro Workflow → Browse Workflows.
-Airson T2I dìreach deasachadh an t-earrainn adhartach; airson T2V cuideachd a 'mìneachadh gluasad camara (me mar" pan cothromach slaodach ").
-Airson dealbh gu bhidio, briathraich Ctrl+B air LoadImage anns a 'bhuidheann' dealbh gu bhidio 'gus e a thoirt seachad agus a luchdachadh suas a' chiad frèam.
+Download models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable).
+Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
+For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
+For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
 
 ## Riatanasan
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB a 'dèanamh obair airson luath / ìosal-resolusion), 32 GB RAM air a mholadh, ~ 35 GB diosc; Windows no Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
 
 ## Notaichean
 
-- Aig 720p / 20 ceum rian an t-siostam RAM tha nas teann na VRAM; chan eil RAM gu leòr a dh 'fhaodadh a' inneal gu lèir a bhith air a ghlasadh.
-- Tha configuran a cha do ruith (e.g. 121 frèam) air an sgrìobhainn gu h-onarach aig deireadh an README Sìneach.
+- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
+- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
 
 ## Cead & Crìdean
 
-[MIT](../../../LICENSE); tha còraichean-sgrìobhaidh modail a' tighinn dha na foillsichearan co-fhreagarrach aca, faic NOTICE agus docs/models.md.
+[MIT](../../../LICENSE); fàiltean model a’ bhuidhe agus a’ bheag, thèid an t-òrann agus docs/models.md.
 
 ---
 
