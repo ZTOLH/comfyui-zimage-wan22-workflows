@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Kāore te whakauru o te whakauru o te ComfyUI, kia tūhono ki te whakauru o te whakauru o te whakauru o te whakauru o te whakauru o te whakauru — kia tūhono ki te whakauru o te whakauru o te whakauru, me te whakauru o te whakauru o te whakauru.
+He kohinga o nga mahinga mahi a ComfyUI i whakamatauria i runga i te rorohiko 12 GB VRAM: 2 kuputuhi-ki-whakaahua + 3 kuputuhi ki-ataata mahi e whakamahi ana i nga whaainga matua o ComfyUI anake ⁇ kaore he paaka whaainga ritenga, tiki noa iho nga tauira ka kawemai i te JSON.
 
 ## Ngā āhuatanga
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Tōtōhito kia tūhono; whakapāwhara LoadImage i te whakauru ki te tūhono o te pātai. Whakauru VAE e hāngai ana ki te whakauru o te VRAM
-- Kī ai te whakauru whakapāwhara o te model, me ngā whakauru e whakauru ana (e whakauru ana)
+- 01 Z-Image Turbo Quality: 10242 → latent 1.5× → resample → RealESRGAN 4× → 30722, ~57 s/image i whanganga
+- 02 Z-Image Turbo Fast: tika 10242 mō ngā whakatakotoranga hanganga, ~ 24 s/image i whanganga
+- 03/04/05 Wan2.2 TI2V-5B ataata: 720p/20 taahiraa ~8 min, 480p/16 taahiraa~3 min 40 s, 720p/6 taahiraa + Turbo LoRA ~3 min 25 s
+- Te kuputuhi ki te ataata i te taunoa; whakakorea LoadImage hei whakawhiti ki te whakaahua ki te riipene whakaata. Ka heke te waehere VAE tiiled VRAM
+- Kei roto i te tauira whakahoutia download tuhinga me te wā pānga tūturu (kore tatauranga)
 
 ## Te Tīmata Tere
 
-Whakauru te models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB i ModelScope, whakauru whakapāwhara).
-Whakauru te JSON files i `workflows/` ki `<ComfyUI>/user/default/workflows/`, whakauru te tīmata o te web UI, me whakauru i te Workflow → Browse Workflows.
-Mō te T2I, āhua kia hāngai te whakauru pātai; mō te T2V, āhua kia hāngai te whakauru o te tīmata (e whakauru ana, e whakauru ana).
-Mō te tūhono i te video, whakapāwhara te Ctrl+B i LoadImage i te whakauru o te 'tūhono i te video' i te whakauru, me whakauru te pātai mō te tīmata.
+Ko nga tauira tikiake: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB mai i ModelScope, ka taea te whakahou).
+Tārua kōnae JSON i `workflows/` ki `<ComfyUI>/user/default/workflows/`, whakahoutia te UI tukutuku me whakatuwhera mā Workflow → Arotake Workflows.
+Mo te T2I, whakatika noa i te tono tōtika; mo te T2V, whakaahuahia hoki te nekehanga o te kaamera (hei tauira, "pan horizontal slow").
+Mo te whakaahua ki te ataata, pēhi i te Ctrl+B i runga i LoadImage i roto i te rōpū 'image-to-video' ki te whakakore i a ia me te tuku i te anga tuatahi.
 
 ## Ngā whakaritenga
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB mahi mō te tere / iti-whakaputa), 32 GB RAM tūtohutia, ~ 35 GB kōpae; Windows Linux ranei.
 
 ## Ngā mōhiohio
 
-- I te 720p / 20 steps, whakauru o te RAM i te tīmata o te VRAM; whakauru o te RAM e hāngai ana ki te whakauru o te tīmata.
-- Kī ai te whakauru o ngā whakauru e whakauru ana (e whakauru ana, e whakauru ana) i te āhua o te Chinese README.
+- I te 720p / 20 taahiraa pūnaha RAM he uaua atu i VRAM; kore e taea te whakarewa i te mīhini katoa RAM ranea.
+- Ko nga whirihoranga i kore e whakahaere (hei tauira, 121 nga anga) ka tuhia tika i te mutunga o te README Hainamana.
 
 ## Raihana & Ngā Kaupapa
 
-[MIT](../../../LICENSE); kāore i tūhono te whakauru o te model, e hāngai ana ki te whakapua, kua tīmata i te NOTICE me te docs/models.md.
+[MIT](../../../LICENSE); he mana pupuri tauira ki o raatau kaiwhakaputa, tirohia te PANUI me nga tuhinga/models.md.
 
 ---
 
