@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# ComfyUI lan-fluxuaren suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-ComfyUI workflow batzuk, 12 GB VRAMeko laptop batean egiten diren, zehaztutakoak dira: 2 text-to-image + 3 text-to-video workflow, ComfyUI erdiko nodoen bidez — ez dagoen nodoen paketeak, baina modeloak deskargatu eta JSONa importatu behar ditu.
+ComfyUI lan-fluxuen bilduma bat benetan probatu zen 12 GBko VRAM ordenagailuan: 2 testu-irudi + 3 testu-bideo-lan-fluxu ComfyUI core nodeak bakarrik erabiliz ⁇ ez dago modu egokirik, ereduak deskargatu eta JSON inporta ezazu.
 
 ## Berezitasunak
 
-- 01 Z-Image Turbo Kalitatea: 1024² → latente 1.5× → berrezarri → RealESRGAN 4× → 3072², ~57 s/izena egiten dugu
-- 02 Z-Image Turbo Hiru: 1024² direkzioa komposizioen proiektuak erabiltzeko, ~24 s/izena egiten dugu
-- Wan2.2 TI2V-5B videoak: 720p/20 pasoa ~8 min, 480p/16 pasoa ~3 min 40 seg, 720p/6 pasoa + Turbo LoRA ~3 min 25 seg
-- Testua videoa daude; LoadImagea ez dagoelako aldatu behar da, irudi-egoera batean. Tiled VAE deskribatzailea VRAM erabilera txiki bat egiten du
-- Modelen deskargak erabiltzen ditu eta aurreikustea ez du, ez da egiazkoak
+- 01 Z- Irudiaren Turbo kalitatea: 10242 → latentea 1.5× → berrantolatzea → RealESRGAN 4× → 30722, ~57 s/irudia neurtzen
+- 02 Z-Image Turbo Fast: zuzenean 10242 konposatu zirriborroetarako, ~ 24 s/irudian neurtzen da
+- 03/04/05 Wan2.2 TI2V-5B bideoak: 720p/20 urrats ~8 min, 480p/16 urrats ~3 min 40 s, 720p/6 urrats + Turbo LoRA ~3 min 25 s
+- Teksto-bideoaren bidez, ez da beharrezkoa LoadImage-a gainditzea irudi-bideoan pasatzeko.
+- Modeloaren deskarga-eskriptura berreskuragarria eta neurtu diren denbora errealak barne hartzen ditu (ez da estimatzen).
 
 ## Azkar hasi
 
-Modelen deskarga: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ModelScope-tik, berriz deskargatzeko)
-`workflows/`-tik JSON fita kopiatu `<ComfyUI>/user/default/workflows/`-ra, web UIa berrezarri eta Workflow → Browse Workflows bidez ireki
-T2I edo T2V edo irudi-egoera batean, positibo prompta editatu; T2V edo irudi-egoera batean, kamera-mugimendua deskribatu (adibidez: 'horizontala zehar mugitu')
-Irudi-egoera videoan, LoadImagea 'irudi-egoera videoa' grupoan Ctrl+B presioa aplikatuz, ez dagoelako aldatu eta lehen irudi bat aurreikustu
+Deskarga egiteko moduluak: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ModelScope-tik, berreraiki daiteke).
+JSON fitxategiak `workflows/`tik `<ComfyUI>/user/default/workflows/`ra kopiatu, webeko interfazea berritzen eta Workflow → Browse Workflows bidez ireki.
+T2I-rako, besterik gabe, erantzuna zuzendu; T2V-rentzat, kamera mugimendua ere deskribatu (adibidez, "pan horizontala motza").
+Irudi-bideoak egiteko, sakatu Ctrl+B LoadImage 'irudi-bideo' taldean eta lehenengo fotograma igo.
 
 ## Beharrezkoak
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB arrakastarazko/txikiak, 32 GB RAM erabiltzen dugu, ~35 GB disko; Windows edo Linux
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB azkarra/resoluzio baxukoak), 32 GB RAM gomendatua, ~ 35 GB disko; Windows edo Linux.
 
 ## Oharrak
 
-- 720p / 20 pasoan, sistema RAMa zeharkatzen da VRAM bidez; RAM falta daitezkeen, egiazkoak ez dira
-- Ez dagoela jokatu dauden konfigurazioak (adibidez, 121 irudi) Chineseari esker dokumentatuta dago, READMEaren aurretik.
+- 720p / 20 pausoetan sistema RAM VRAM baino estuagoa da; RAM nahikorik gabe makina osoa izoztu daiteke.
+- Ez ziren konfigurazioak (adibidez, 121 fotograma) dokumentatuta daude zintzo Txinako READMEaren amaieran.
 
 ## Lizentzia eta kredituak
 
-[MIT](../../../LICENSE); model copyrighten pertsona zorionak dituzte, gauzatu NOTICE eta docs/models.md.
+[MIT](../../../LICENSE); ereduen egile eskubideak beren argitaletxeei dagozkie, ikusi Oharra eta docs/models.md.
 
 ---
 

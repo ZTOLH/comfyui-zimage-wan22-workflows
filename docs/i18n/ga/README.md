@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
+# ComfyUI Suite sruth oibre · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-Leagan ComfyUI agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach agus díreach
+Taispeántar sraith oibre ComfyUI i ndáiríre ar ríomhaire glúine VRAM 12 GB: 2 téacs-le-íomhá + 3 sruth oibre téacs-leo-vídeó ag baint úsáide as nónnótha bunúsacha ComfyUI amháin ⁇ gan pacáistí nóda saincheaptha, ach na samhlacha a íoslódáil agus an JSON a allmhairí.
 
 ## Features
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Tá díreach agus iad ar fáil chun LoadImage a thabhairt leis an t-íomhá agus a chur in iomdáil. Tá VAE agus díreach ar fáil leis an t-íomhá
-- Tá an script deimhe agus an cinníocht ár éifeacht (níos mó ná bád)
+- 01 Z-Image Turbo Cáilíocht: 10242 → latent 1.5× → athchúrsáil → RealESRGAN 4× → 30722, ~57 s/imreoir
+- 02 Z-Image Turbo Fast: díreach 10242 do dhraghsanna comhdhéanta, ~ 24 s/imreoir
+- 03/04/05 Wan2.2 TI2V-5B físeáin: 720p/20 céimeanna ~ 8 min, 480p/16 céimeanna ~ 3 min 40 s, 720p/6 céimeanna + Turbo LoRA ~ 3 min 25 s
+- Teachtaireacht chuig físeán de réir réamhshocraithe; déaglaigh LoadImage chun aistriú go grianghraf-go-vídeo. Tilt VAE decoding laghdaíonn úsáid VRAM
+- Cuimsíonn scripte íoslódála samhail athsheolmhaithe agus amanna tomharta fíor (ní meastóireachtaí)
 
 ## Tosaíocht Ceart
 
-Baint ar an módlaí: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB ó ModelScope, deimhe)
-Cuir an t-íomhá JSON i `<ComfyUI>/user/default/workflows/`, fáil an web UI agus d'fhéach ar Workflow → Browse Workflows
-Chun T2I, baint an phróimhín; chun T2V, baint an camra agus an t-íomhá (mar 'slow horizontal pan')
-Chun íomhá agus tóir, baint Ctrl+B ar LoadImage i gcomhar a chur in iomdáil chun a chur in iomdáil agus a chur in iomdáil
+Mhodhanna íoslódála: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ó ModelScope, athnuaite).
+Copiáil comhaid JSON ó `workflows/` go `<ComfyUI>/user/default/workflows/`, athnuachan UI an gréasáin agus oscailt trí Workflow → Browse Workflows.
+I gcás T2I, déan an t-ordú dearfach a eisiúint; i gcás T2V, déan cur síos freisin ar ghluaiseacht an chamara (mar shampla "pan horisontach íseal").
+Chun íomhá-le-vídeo a fháil, brúigh Ctrl+B ar LoadImage sa ghrúpa 'imreoir-le-video' chun é a dhíol agus an chéad chraobh a uaslódáil.
 
 ## Requirements
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB faoi fáil agus fáil leis an t-íomhá), 32 GB RAM, ~35 GB disk; Windows nó Linux
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ag obair le haghaidh tapa / íseal-réasúnacht), 32 GB RAM molta, ~ 35 GB diosc; Windows nó Linux.
 
 ## Nótaí
 
-- Ar 720p / 20 steps, tá an t-íomhá ar fáil agus an t-íomhá ar fáil; níor bheith ar fáil leis an t-íomhá
-- Tá an chúiseáil a bhí ag cur iad (mar 121 frame) agus tá an cinníocht ar fáil i gceart i dtír an Gaeilge i nGhealáin README
+- Ag 720p / 20 céim is crasta RAM an córas ná VRAM; ní féidir le RAM go leor a chur ar fáil don fheiste ar fad.
+- Tá na comhsheasmhachtaí a d'éirigh gan rith (m.sh. 121 bhrabhs) clúdaithe go honnóideach ag deireadh an README Shíonaigh.
 
 ## Ceadúnas & Creidtí
 
-[MIT](../../../LICENSE); agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí agus an t-áirdean de dhátaí
+[MIT](../../../LICENSE); tá cóipchearta samhlacha ag a bhfoilseacháin faoi seach, féach NOTICE agus docs/models.md.
 
 ---
 

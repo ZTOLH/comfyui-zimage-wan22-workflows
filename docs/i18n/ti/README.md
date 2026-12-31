@@ -2,35 +2,35 @@
 
 # ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-የComfyUI ሁኔታዎች አንድ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ እንደ አስተሳሰብ
+ኣብ ናይ 12 ጊባ VRAM ላፕቶፕ ዝተፈተኑ ናይ ComfyUI መስርሕታት: 2 ካብ ጽሑፍ ናብ ስእሊ + 3 ካብ ጽሑፍ ናብ ቪድዮ መስርሕታት ኮምፊዩይ ኮር ኖዶች ጥራይ ብምጥቃም ⁇ ብግልጺ ዝተዳለወ ኖድ ፓክ የሎን፡ ሞዴላት ዳውንሎድ ግበርን JSON ኣታዊ ግበርን።
 
 ## ባህርያት
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
+- 01 Z-Image Turbo Quality: 10242 → ስዉር 1.5× → ዳግመ-ምሳሌ → RealESRGAN 4× → 30722, ~57 ሰ/ምስሊ ዝተለካ
+- 02 Z-Image Turbo Fast: ቀጥታ 10242 ንናይ ኣቀማምጣ ድራፊታት፡ ~ 24 ሰከንድ/ምስሊ ዝተለካ
 - 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- Text-to-video ብዲፎልት; unbypass LoadImage ናብ ምስሊ-ናብ-ቪድዮ ንምስግጋር። ናይ ቲል VAE ዲኮዲንግ ን VRAM ምጥቃም የዳኽሞ
+- ናይ ሞዴል ዳህሳስ ስክሪፕትን ሓቀኛ ዝተመዝገበ ግዜን የጠቓልል (ገምጋም ኣይኮነን)
 
 ## ቀልጢፍካ ምጅማር
 
-Download models: ZTP*Z (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+ሞዴላት ዳውንሎድ: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 ጊባ ካብ ModelScope, ክምለስ ዝኽእል) ።
+ናይ JSON ፋይላት ካብ `workflows/` ናብ `<ComfyUI>/user/default/workflows/` ቅዳሕ ግበር፡ ነቲ ዌብ UI ኣሐድሶ ከምኡ'ውን ብ Workflow → Browse Workflows ኣቢልካ ክፈቶ።
+ን T2I ነቲ ኣወንታዊ ምልክት ጥራይ ቀይርዎ፣ ን T2V ውን ምንቅስቓስ ካሜራ ግለጽ (ንኣብነት 'slow horizontal pan') ።
+ምስሊ ናብ ቪድዮ ንምቕያር፡ ኣብ 'ምስሊ ናብ ቪዲዮ' እትብል ጉጅለ Ctrl+B ብምጽዋር ነቲ ናይ መጀመርታ ክፋል ሰሪሕካ ክትመልሶ ትኽእል ኢኻ።
 
 ## ብቕዓታት
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 ጊባ VRAM (8 ጊባ ንቐልጢፍ/ዝሑል-መፍትሒ ይሰርሕ), 32 ጊባ ራም ይመከር, ~35 ጊባ ድስክ; ዊንዶውስ ወይ ሊኑክስ።
 
 ## ትሕዝቶ
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- ኣብ 720p / 20 ስታፕስ ሲስተም ራም ካብ ቪአርኤም ንላዕሊ እዩ፤ እኹል ራም ዘይምህላዉ ድማ ንሙሉእ ማሽን ክዓግቶ ይኽእል።
+- እቲ ክሰርሕ ዘይክኣለ ኣሰራርሓ (ንኣብነት 121 ፍሬም) ኣብ መወዳእታ ናይ ቻይና README ብጽኑዕ ዝተጻሕፈ እዩ።
 
 ## ፍቃድ & ክሬዲት
 
-[MIT](../../../LICENSE); የመስመር አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር እንደ ሰው በሚገኙት አስተዳደር
+[MIT](../../../LICENSE); ናይ ሞዴል መሰላት ናይቶም ዝምልከቶም ኣሳታፍቲ እዮም፡ NOTICEን docs/models.mdን ተመልከት።
 
 ---
 

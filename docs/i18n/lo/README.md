@@ -1,36 +1,36 @@
 [简体中文](../../../README.md) · [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [Русский](../ru/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Português](../pt/README.md) · [Italiano](../it/README.md) · [全部 149 种语言 →](../LANGUAGES.md)
 
-# ການເຊື່ອມຕໍ່ ComfyUI ກັບ Z-Image Turbo T2I + Wan2.2 5B T2V
+# ComfyUI Workflow Suite · Z-Image Turbo T2I + Wan2.2 5B T2V
 
-ການເບິ່ງເບິ່ງຂອງ ComfyUI ທີ່ໄດ້ຖືກທົດສອບໃນເຄື່ອງທີ່ມີ VRAM 12 GB: 2 ການສ້າງຮູບພາຍໃນ + 3 ການສ້າງວິດີໂອໃນທີ່ໃຊ້ເງິນໃນການສ້າງຂອງ ComfyUI ທີ່ມີຄຸນສົງຄາມທີ່ສູງສຸດ—ບໍ່ມີເຄື່ອງສະເພາະ, ກໍ່ເຂົ້າໃນການລົງໂທລະສັບແລະເຂົ້າໃນ JSON.
+ການເກັບກໍາຂອງ workflows ComfyUI ທີ່ຖືກທົດສອບໃນຕົວຈິງໃນຄອມພິວເຕີໂນດບຸກ VRAM 12 GB: 2 text-to-image + 3 text-to video workflows ໂດຍໃຊ້ພຽງແຕ່ node core ComfyUI ⁇ ບໍ່ມີຊຸດ node custom, ພຽງແຕ່ດາວໂຫລດຮູບແບບແລະນໍາເຂົ້າ JSON.
 
 ## ຄຸນລັກສະນະ
 
-- 01 Z-Image Turbo Quality: 1024² → latent 1.5× → resample → RealESRGAN 4× → 3072², ~57 s/image measured
-- 02 Z-Image Turbo Fast: direct 1024² for composition drafts, ~24 s/image measured
-- 03/04/05 Wan2.2 TI2V-5B videos: 720p/20 steps ~8 min, 480p/16 steps ~3 min 40 s, 720p/6 steps + Turbo LoRA ~3 min 25 s
-- Text-to-video by default; unbypass LoadImage to switch to image-to-video. Tiled VAE decoding lowers VRAM use
-- Includes resumable model download script and real measured timings (not estimates)
+- 01 Z-Image Turbo Quality: 10242 → laten 1.5× → resample → RealESRGAN 4× → 30722, ~57 s / ຮູບພາບທີ່ຖືກວັດແທກ
+- 02 Z-Image Turbo Fast: ໂດຍກົງ 10242 ສໍາ ລັບຮ່າງການປະກອບ, ~ 24 ວິນາທີ / ຮູບພາບທີ່ຖືກວັດແທກ
+- 03/04/05 Wan2.2 ວິດີໂອ TI2V-5B: 720p / 20 ຂັ້ນຕອນ ~ 8 ນາທີ, 480p / 16 ຂັ້ນຕອນ ~ 3 ນາທີ 40 ວິນາທີ, 720p / 6 ຂັ້ນຕອນ + Turbo LoRA ~ 3 ນາທີ 25 ວິນາ
+- ຂໍ້ຄວາມກັບວີດີໂອໂດຍຄ່າເລີ່ມຕົ້ນ; ຍົກເລີກ LoadImage ເພື່ອປ່ຽນໄປເປັນຮູບພາບກັບວິດີໂອ. ການປົດລະຫັດ VAE ທີ່ເຮັດດ້ວຍແຜ່ນເຮັດໃຫ້ການໃຊ້ VRAM ຫຼຸດລົງ
+- ປະກອບມີແບບຟອມການດາວໂຫລດແບບຟອມແລະເວລາທີ່ຖືກວັດແທກຕົວຈິງ (ບໍ່ແມ່ນການຄາດຄະເນ)
 
 ## ເລີ່ມຕົ້ນໄວ
 
-Download models: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~35 GB from ModelScope, resumable).
-Copy JSON files from `workflows/` into `<ComfyUI>/user/default/workflows/`, refresh the web UI and open via Workflow → Browse Workflows.
-For T2I just edit the positive prompt; for T2V also describe camera movement (e.g. 'slow horizontal pan').
-For image-to-video, press Ctrl+B on LoadImage in the 'image-to-video' group to unbypass it and upload a first frame.
+ດາວໂຫລດຮູບແບບ: `python tools/download_models.py --comfy-dir "D:/ComfyUI"` (~ 35 GB ຈາກ ModelScope, ສາມາດຟື້ນຟູໄດ້).
+ສໍາເນົາເອກະສານ JSON ຈາກ `workflows/` ເຂົ້າໄປໃນ `<ComfyUI>/user/default/workflows/`, ປັບປຸງ UI ເວັບແລະເປີດຜ່ານ Workflow → Browse Workflows.
+ສໍາ ລັບ T2I ພຽງແຕ່ດັດແກ້ ຄໍາ ແນະ ນໍາ ທີ່ເປັນບວກ; ສໍາ ລັບT2V ຍັງອະທິບາຍການເຄື່ອນໄຫວຂອງກ້ອງ (ຕົວຢ່າງ: 'ເລັ່ງຄ່ອຍໆທາງລຸ່ມ').
+ສໍາລັບຮູບຕໍ່ວີດີໂອ, ກົດ Ctrl+B ໃສ່ LoadImage ໃນກຸ່ມ 'ຮູບຕໍ່ວິດີໂອ' ເພື່ອຍົກເລີກມັນແລະອັບໂຫລດກອບທໍາອິດ.
 
 ## ຄວາມຕ້ອງການ
 
-ComfyUI 0.34.0+, 12 GB VRAM (8 GB works for fast/low-res), 32 GB RAM recommended, ~35 GB disk; Windows or Linux.
+ComfyUI 0.34.0+, 12 GB VRAM (8 GB ເຮັດວຽກ ສໍາ ລັບຄວາມໄວ / ຄວາມລະອຽດຕ່ ໍາ), 32 GB RAM ແນະ ນໍາ, ~ 35 GB ແຜ່ນ; Windows ຫຼື Linux.
 
 ## ບັນທຶກ
 
-- At 720p / 20 steps system RAM is tighter than VRAM; insufficient RAM can freeze the whole machine.
-- Configurations that failed to run (e.g. 121 frames) are documented honestly at the end of the Chinese README.
+- ໃນ 720p / 20 ຂັ້ນຕອນລະບົບ RAM ແມ່ນແຫນ້ນກວ່າ VRAM; RAM ທີ່ບໍ່ພຽງພໍສາມາດກັກເຄື່ອງທັງ ຫມົດ.
+- ການຕັ້ງຄ່າທີ່ບໍ່ສາມາດແລ່ນໄດ້ (ເຊັ່ນ: 121 ກອບ) ແມ່ນຖືກບັນທຶກໄວ້ຢ່າງຈິງໃຈໃນຕອນທ້າຍຂອງ README ຂອງຈີນ.
 
 ## ໃບອະນຸຍາດ & ກູ້ຢືມ
 
-[MIT](../../../LICENSE); ການສະເໜີຂອງແບບແມ່ນເປັນຂອງຜູ້ສະເໜີຕົ້ນຕົ້ນ, ພະຍາຍາມເບິ່ງເພື່ອເຂົ້າໃນ NOTICE ແລະ docs/models.md.
+[MIT] ((LICENSE); ສິດທິປະລິມານແບບແມ່ນຂອງຜູ້ເຜີຍແຜ່ຂອງພວກເຂົາ, ເບິ່ງ NOTICE ແລະ docs/models.md.
 
 ---
 
